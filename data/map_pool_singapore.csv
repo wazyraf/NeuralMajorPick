@@ -1,113 +1,169 @@
 team,map,maps_played,map_winrate
-PARIVISION,Anubis,5,0.4000
-PARIVISION,Cache,5,0.4000
-PARIVISION,Nuke,0,0.0000
-PARIVISION,Dust2,9,0.2220
-PARIVISION,Ancient,17,0.5880
-PARIVISION,Inferno,12,0.5000
-PARIVISION,Mirage,8,0.3750
-Liquid,Anubis,9,0.5560
-Liquid,Cache,10,0.5000
-Liquid,Nuke,11,0.4550
-Liquid,Dust2,6,0.1670
-Liquid,Ancient,4,0.2500
-Liquid,Inferno,12,0.7500
-Liquid,Mirage,12,0.7500
-Ninjas in Pyjamas,Anubis,0,0.0000
-Ninjas in Pyjamas,Cache,18,0.5000
-Ninjas in Pyjamas,Nuke,11,0.8180
-Ninjas in Pyjamas,Dust2,10,0.4000
-Ninjas in Pyjamas,Ancient,14,0.6430
-Ninjas in Pyjamas,Inferno,9,0.5560
-Ninjas in Pyjamas,Mirage,15,0.6000
-FaZe,Anubis,6,0.5000
-FaZe,Cache,5,0.4000
-FaZe,Nuke,10,0.7000
-FaZe,Dust2,10,0.4000
-FaZe,Ancient,13,0.3080
-FaZe,Inferno,0,0.0000
-FaZe,Mirage,10,0.7000
-9z,Anubis,0,0.0000
-9z,Cache,6,0.1670
-9z,Nuke,11,0.2730
-9z,Dust2,7,0.4290
-9z,Ancient,2,0.0000
-9z,Inferno,6,0.3330
-9z,Mirage,8,0.3750
-Eternal Fire,Anubis,14,0.5000
-Eternal Fire,Cache,24,0.6670
-Eternal Fire,Nuke,0,0.0000
-Eternal Fire,Dust2,18,0.6670
-Eternal Fire,Ancient,26,0.7310
-Eternal Fire,Inferno,14,0.6430
-Eternal Fire,Mirage,18,0.4440
-HEROIC,Anubis,0,0.0000
-HEROIC,Cache,14,0.7140
-HEROIC,Nuke,9,0.7780
-HEROIC,Dust2,19,0.5260
-HEROIC,Ancient,16,0.7500
-HEROIC,Inferno,14,0.7140
-HEROIC,Mirage,11,0.4550
-M80,Anubis,6,0.5000
-M80,Cache,13,0.6150
-M80,Nuke,0,0.0000
-M80,Dust2,8,0.5000
-M80,Ancient,6,0.5000
-M80,Inferno,7,0.4290
-M80,Mirage,10,0.4000
-100 Thieves,Anubis,4,0.5000
-100 Thieves,Cache,6,0.6670
-100 Thieves,Nuke,7,0.5710
-100 Thieves,Dust2,18,1.0000
-100 Thieves,Ancient,12,0.5000
-100 Thieves,Inferno,10,0.6000
-100 Thieves,Mirage,10,0.6000
-DENDELE,Anubis,4,0.2500
-DENDELE,Cache,13,0.6150
-DENDELE,Nuke,8,0.5000
-DENDELE,Dust2,0,0.0000
-DENDELE,Ancient,11,0.5450
-DENDELE,Inferno,10,0.8000
-DENDELE,Mirage,13,0.5380
-Wildcard,Anubis,2,0.5000
-Wildcard,Cache,7,0.5710
-Wildcard,Nuke,11,0.8180
-Wildcard,Dust2,5,0.4000
-Wildcard,Ancient,0,0.0000
-Wildcard,Inferno,13,0.5380
-Wildcard,Mirage,12,0.4170
-Lynn Vision,Anubis,2,0.0000
-Lynn Vision,Cache,5,0.6000
-Lynn Vision,Nuke,6,0.5000
-Lynn Vision,Dust2,13,0.7690
-Lynn Vision,Ancient,8,0.7500
-Lynn Vision,Inferno,7,0.7140
-Lynn Vision,Mirage,0,0.0000
-BC.Game,Anubis,0,0.0000
-BC.Game,Cache,9,0.5560
-BC.Game,Nuke,8,0.6250
-BC.Game,Dust2,7,0.8570
-BC.Game,Ancient,7,0.2860
-BC.Game,Inferno,0,0.0000
-BC.Game,Mirage,6,0.5000
-Imperial,Anubis,10,0.6000
-Imperial,Cache,14,0.7140
-Imperial,Nuke,13,0.8460
-Imperial,Dust2,12,0.6670
-Imperial,Ancient,0,0.0000
-Imperial,Inferno,17,0.5880
-Imperial,Mirage,16,0.6880
-FlyQuest,Anubis,11,0.8180
-FlyQuest,Cache,0,0.0000
-FlyQuest,Nuke,0,0.0000
-FlyQuest,Dust2,13,0.9230
-FlyQuest,Ancient,8,0.6250
-FlyQuest,Inferno,18,0.8330
-FlyQuest,Mirage,0,0.0000
-Chinggis Warriors,Anubis,3,0.0000
-Chinggis Warriors,Cache,5,0.4000
-Chinggis Warriors,Nuke,25,0.6400
-Chinggis Warriors,Dust2,18,0.5560
-Chinggis Warriors,Ancient,18,0.6670
-Chinggis Warriors,Inferno,19,0.5260
-Chinggis Warriors,Mirage,7,0.7140
+PARIVISION,Anubis,6,0.5
+PARIVISION,Cache,5,0.4
+PARIVISION,Nuke,0,0.0
+PARIVISION,Dust2,11,0.2727
+PARIVISION,Ancient,19,0.6316
+PARIVISION,Inferno,12,0.5
+PARIVISION,Mirage,8,0.375
+Liquid,Anubis,10,0.6
+Liquid,Cache,11,0.5455
+Liquid,Nuke,12,0.5
+Liquid,Dust2,6,0.167
+Liquid,Ancient,5,0.2
+Liquid,Inferno,13,0.6923
+Liquid,Mirage,13,0.7692
+Ninjas in Pyjamas,Anubis,0,0.0
+Ninjas in Pyjamas,Cache,18,0.5
+Ninjas in Pyjamas,Nuke,11,0.818
+Ninjas in Pyjamas,Dust2,10,0.4
+Ninjas in Pyjamas,Ancient,16,0.6875
+Ninjas in Pyjamas,Inferno,10,0.6
+Ninjas in Pyjamas,Mirage,16,0.625
+FaZe,Anubis,7,0.4286
+FaZe,Cache,5,0.4
+FaZe,Nuke,12,0.5833
+FaZe,Dust2,10,0.4
+FaZe,Ancient,14,0.3571
+FaZe,Inferno,0,0.0
+FaZe,Mirage,12,0.6667
+9z,Anubis,0,0.0
+9z,Cache,7,0.2857
+9z,Nuke,12,0.3333
+9z,Dust2,8,0.375
+9z,Ancient,3,0.0
+9z,Inferno,7,0.2857
+9z,Mirage,10,0.4
+Eternal Fire,Anubis,16,0.5625
+Eternal Fire,Cache,25,0.68
+Eternal Fire,Nuke,0,0.0
+Eternal Fire,Dust2,20,0.6
+Eternal Fire,Ancient,26,0.731
+Eternal Fire,Inferno,14,0.643
+Eternal Fire,Mirage,19,0.4737
+HEROIC,Anubis,0,0.0
+HEROIC,Cache,14,0.714
+HEROIC,Nuke,12,0.75
+HEROIC,Dust2,20,0.5
+HEROIC,Ancient,17,0.7059
+HEROIC,Inferno,15,0.6667
+HEROIC,Mirage,13,0.4615
+M80,Anubis,7,0.4286
+M80,Cache,14,0.5714
+M80,Nuke,0,0.0
+M80,Dust2,9,0.5556
+M80,Ancient,6,0.5
+M80,Inferno,8,0.5
+M80,Mirage,12,0.4167
+100 Thieves,Anubis,4,0.5
+100 Thieves,Cache,6,0.667
+100 Thieves,Nuke,9,0.4444
+100 Thieves,Dust2,20,1.0
+100 Thieves,Ancient,13,0.5385
+100 Thieves,Inferno,10,0.6
+100 Thieves,Mirage,11,0.5455
+DENDELE,Anubis,5,0.2
+DENDELE,Cache,14,0.5714
+DENDELE,Nuke,8,0.5
+DENDELE,Dust2,0,0.0
+DENDELE,Ancient,12,0.5
+DENDELE,Inferno,10,0.8
+DENDELE,Mirage,14,0.5
+Wildcard,Anubis,2,0.5
+Wildcard,Cache,9,0.4444
+Wildcard,Nuke,13,0.8462
+Wildcard,Dust2,8,0.375
+Wildcard,Ancient,0,0.0
+Wildcard,Inferno,13,0.538
+Wildcard,Mirage,14,0.4286
+Lynn Vision,Anubis,2,0.0
+Lynn Vision,Cache,5,0.6
+Lynn Vision,Nuke,7,0.5714
+Lynn Vision,Dust2,16,0.75
+Lynn Vision,Ancient,10,0.6
+Lynn Vision,Inferno,8,0.75
+Lynn Vision,Mirage,0,0.0
+BC.Game,Anubis,0,0.0
+BC.Game,Cache,9,0.556
+BC.Game,Nuke,10,0.5
+BC.Game,Dust2,8,0.875
+BC.Game,Ancient,8,0.25
+BC.Game,Inferno,0,0.0
+BC.Game,Mirage,7,0.4286
+Imperial,Anubis,11,0.5455
+Imperial,Cache,17,0.6471
+Imperial,Nuke,14,0.8571
+Imperial,Dust2,14,0.6429
+Imperial,Ancient,0,0.0
+Imperial,Inferno,17,0.588
+Imperial,Mirage,18,0.6667
+FlyQuest,Anubis,11,0.818
+FlyQuest,Cache,1,1.0
+FlyQuest,Nuke,0,0.0
+FlyQuest,Dust2,16,0.9375
+FlyQuest,Ancient,8,0.625
+FlyQuest,Inferno,18,0.833
+FlyQuest,Mirage,0,0.0
+Chinggis Warriors,Anubis,3,0.0
+Chinggis Warriors,Cache,6,0.5
+Chinggis Warriors,Nuke,28,0.6071
+Chinggis Warriors,Dust2,21,0.4762
+Chinggis Warriors,Ancient,19,0.6842
+Chinggis Warriors,Inferno,19,0.526
+Chinggis Warriors,Mirage,7,0.714
+Natus Vincere,Anubis,3,0.667
+Natus Vincere,Cache,8,0.625
+Natus Vincere,Nuke,8,0.625
+Natus Vincere,Dust2,7,0.429
+Natus Vincere,Ancient,9,0.778
+Natus Vincere,Inferno,9,0.444
+Natus Vincere,Mirage,11,0.364
+Nemiga,Anubis,14,0.714
+Nemiga,Cache,19,0.684
+Nemiga,Nuke,17,0.647
+Nemiga,Dust2,20,0.7
+Nemiga,Ancient,25,0.72
+Nemiga,Inferno,1,1.0
+Nemiga,Mirage,20,0.7
+The MongolZ,Anubis,0,0.0
+The MongolZ,Cache,6,0.333
+The MongolZ,Nuke,4,0.5
+The MongolZ,Dust2,7,0.714
+The MongolZ,Ancient,5,1.0
+The MongolZ,Inferno,12,0.5
+The MongolZ,Mirage,9,0.444
+FUT,Anubis,3,0.667
+FUT,Cache,3,0.667
+FUT,Nuke,5,0.6
+FUT,Dust2,6,0.333
+FUT,Ancient,4,0.5
+FUT,Inferno,0,0.0
+FUT,Mirage,3,0.333
+G2,Anubis,5,0.4
+G2,Cache,4,0.0
+G2,Nuke,5,0.0
+G2,Dust2,11,0.364
+G2,Ancient,15,0.667
+G2,Inferno,12,0.5
+G2,Mirage,8,0.5
+1win,Anubis,8,0.5
+1win,Cache,5,0.4
+1win,Nuke,0,0.0
+1win,Dust2,20,0.6
+1win,Ancient,8,0.5
+1win,Inferno,3,1.0
+1win,Mirage,11,0.727
+MIBR,Anubis,3,0.667
+MIBR,Cache,8,0.625
+MIBR,Nuke,9,0.444
+MIBR,Dust2,0,0.0
+MIBR,Ancient,13,0.462
+MIBR,Inferno,11,0.727
+MIBR,Mirage,12,0.5
+Astralis,Anubis,2,0.0
+Astralis,Cache,14,0.643
+Astralis,Nuke,8,0.5
+Astralis,Dust2,5,0.8
+Astralis,Ancient,15,0.667
+Astralis,Inferno,6,0.333
+Astralis,Mirage,6,0.5

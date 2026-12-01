@@ -1,71 +1,71 @@
 date,event_name,event_tier,stage,format,team_a,team_b,rank_a,rank_b,winrate_3m_a,winrate_3m_b,winner
-2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,Lynn Vision,M80,31,28,0.7907,0.5690,0
+2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,Lynn Vision,M80,31,28,0.7907,0.569,0
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,SINNERS,FlyQuest,30,81,0.5532,0.6296,0
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,MIBR,THUNDER dOWNUNDER,19,69,0.5161,0.6863,0
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,TYLOO,B8,29,16,0.6933,0.5132,0
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,HEROIC,Sharks,27,35,0.4483,0.5952,0
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,NRG,GamerLegion,33,10,0.3429,0.5122,0
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,Gaimin Gladiators,BETBOOM,142,21,0.4667,0.5962,0
-2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,Liquid,BIG,25,39,0.3860,0.6795,1
+2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,Liquid,BIG,25,39,0.386,0.6795,1
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,HEROIC,Lynn Vision,27,31,0.4483,0.7907,0
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,B8,THUNDER dOWNUNDER,16,69,0.5132,0.6863,1
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,NRG,SINNERS,33,30,0.3429,0.5532,1
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,TYLOO,MIBR,29,19,0.6933,0.5161,0
-2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,Sharks,M80,35,28,0.5952,0.5690,0
+2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,Sharks,M80,35,28,0.5952,0.569,0
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,GamerLegion,FlyQuest,10,81,0.5122,0.6296,1
 2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,BIG,Gaimin Gladiators,39,142,0.6795,0.4667,1
-2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,Liquid,BETBOOM,25,21,0.3860,0.5962,0
+2026-06-02,IEM Cologne Major 2026,Major,Stage 1,BO1,Liquid,BETBOOM,25,21,0.386,0.5962,0
 2026-06-03,IEM Cologne Major 2026,Major,Stage 1,BO1,Sharks,Lynn Vision,35,31,0.5952,0.7907,0
 2026-06-03,IEM Cologne Major 2026,Major,Stage 1,BO1,NRG,FlyQuest,33,81,0.3429,0.6296,1
 2026-06-03,IEM Cologne Major 2026,Major,Stage 1,BO1,BIG,THUNDER dOWNUNDER,39,69,0.6795,0.6863,1
-2026-06-03,IEM Cologne Major 2026,Major,Stage 1,BO1,Liquid,MIBR,25,19,0.3860,0.5161,0
+2026-06-03,IEM Cologne Major 2026,Major,Stage 1,BO1,Liquid,MIBR,25,19,0.386,0.5161,0
 2026-06-03,IEM Cologne Major 2026,Major,Stage 1,BO3,GamerLegion,BETBOOM,10,21,0.5122,0.5962,0
 2026-06-03,IEM Cologne Major 2026,Major,Stage 1,BO3,TYLOO,SINNERS,29,30,0.6933,0.5532,1
 2026-06-03,IEM Cologne Major 2026,Major,Stage 1,BO3,HEROIC,Gaimin Gladiators,27,142,0.4483,0.4667,1
-2026-06-03,IEM Cologne Major 2026,Major,Stage 1,BO3,B8,M80,16,28,0.5132,0.5690,1
+2026-06-03,IEM Cologne Major 2026,Major,Stage 1,BO3,B8,M80,16,28,0.5132,0.569,1
 2026-06-04,IEM Cologne Major 2026,Major,Stage 1,BO3,FlyQuest,THUNDER dOWNUNDER,81,69,0.6296,0.6863,1
 2026-06-04,IEM Cologne Major 2026,Major,Stage 1,BO3,TYLOO,Sharks,29,35,0.6933,0.5952,1
 2026-06-04,IEM Cologne Major 2026,Major,Stage 1,BO3,BIG,GamerLegion,39,10,0.6795,0.5122,0
 2026-06-04,IEM Cologne Major 2026,Major,Stage 1,BO3,Lynn Vision,MIBR,31,19,0.7907,0.5161,0
-2026-06-04,IEM Cologne Major 2026,Major,Stage 1,BO3,NRG,M80,33,28,0.3429,0.5690,0
-2026-06-04,IEM Cologne Major 2026,Major,Stage 1,BO3,Liquid,HEROIC,25,27,0.3860,0.4483,1
+2026-06-04,IEM Cologne Major 2026,Major,Stage 1,BO3,NRG,M80,33,28,0.3429,0.569,0
+2026-06-04,IEM Cologne Major 2026,Major,Stage 1,BO3,Liquid,HEROIC,25,27,0.386,0.4483,1
 2026-06-05,IEM Cologne Major 2026,Major,Stage 1,BO3,TYLOO,Lynn Vision,29,31,0.6933,0.7907,1
-2026-06-05,IEM Cologne Major 2026,Major,Stage 1,BO3,Liquid,FlyQuest,25,81,0.3860,0.6296,0
+2026-06-05,IEM Cologne Major 2026,Major,Stage 1,BO3,Liquid,FlyQuest,25,81,0.386,0.6296,0
 2026-06-05,IEM Cologne Major 2026,Major,Stage 1,BO3,NRG,BIG,33,39,0.3429,0.6795,0
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,Astralis,GamerLegion,12,10,0.5789,0.5122,1
-2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,9z,FlyQuest,20,81,0.6420,0.6296,1
+2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,9z,FlyQuest,20,81,0.642,0.6296,1
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,B8,FUT,16,13,0.5132,0.5849,0
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,paiN,TYLOO,18,29,0.5806,0.6933,0
-2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,G2,M80,14,28,0.5641,0.5690,1
+2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,G2,M80,14,28,0.5641,0.569,1
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,BIG,Monte,39,24,0.6795,0.5714,0
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,Spirit,BETBOOM,3,21,0.7021,0.5962,1
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,MIBR,Legacy,19,7,0.5161,0.6552,1
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,TYLOO,FUT,29,13,0.6933,0.5849,0
-2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,Astralis,9z,12,20,0.5789,0.6420,0
+2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,Astralis,9z,12,20,0.5789,0.642,0
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,paiN,BIG,18,39,0.5806,0.6795,0
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,G2,Monte,14,24,0.5641,0.5714,1
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,Legacy,FlyQuest,7,81,0.6552,0.6296,1
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,GamerLegion,BETBOOM,10,21,0.5122,0.5962,0
-2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,B8,M80,16,28,0.5132,0.5690,0
+2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,B8,M80,16,28,0.5132,0.569,0
 2026-06-06,IEM Cologne Major 2026,Major,Stage 2,BO1,Spirit,MIBR,3,19,0.7021,0.5161,1
 2026-06-07,IEM Cologne Major 2026,Major,Stage 2,BO1,TYLOO,Astralis,29,12,0.6933,0.5789,1
 2026-06-07,IEM Cologne Major 2026,Major,Stage 2,BO1,Monte,Legacy,24,7,0.5714,0.6552,1
 2026-06-07,IEM Cologne Major 2026,Major,Stage 2,BO1,BIG,MIBR,39,19,0.6795,0.5161,1
-2026-06-07,IEM Cologne Major 2026,Major,Stage 2,BO1,M80,BETBOOM,28,21,0.5690,0.5962,0
+2026-06-07,IEM Cologne Major 2026,Major,Stage 2,BO1,M80,BETBOOM,28,21,0.569,0.5962,0
 2026-06-07,IEM Cologne Major 2026,Major,Stage 2,BO3,paiN,FlyQuest,18,81,0.5806,0.6296,1
-2026-06-07,IEM Cologne Major 2026,Major,Stage 2,BO3,Spirit,9z,3,20,0.7021,0.6420,1
+2026-06-07,IEM Cologne Major 2026,Major,Stage 2,BO3,Spirit,9z,3,20,0.7021,0.642,1
 2026-06-07,IEM Cologne Major 2026,Major,Stage 2,BO3,GamerLegion,B8,10,16,0.5122,0.5132,0
 2026-06-07,IEM Cologne Major 2026,Major,Stage 2,BO3,G2,FUT,14,13,0.5641,0.5849,0
 2026-06-08,IEM Cologne Major 2026,Major,Stage 2,BO3,paiN,Astralis,18,12,0.5806,0.5789,1
 2026-06-08,IEM Cologne Major 2026,Major,Stage 2,BO3,MIBR,B8,19,16,0.5161,0.5132,0
-2026-06-08,IEM Cologne Major 2026,Major,Stage 2,BO3,TYLOO,9z,29,20,0.6933,0.6420,0
+2026-06-08,IEM Cologne Major 2026,Major,Stage 2,BO3,TYLOO,9z,29,20,0.6933,0.642,0
 2026-06-08,IEM Cologne Major 2026,Major,Stage 2,BO3,Monte,BETBOOM,24,21,0.5714,0.5962,0
 2026-06-08,IEM Cologne Major 2026,Major,Stage 2,BO3,G2,BIG,13,30,0.5641,0.6795,1
-2026-06-08,IEM Cologne Major 2026,Major,Stage 2,BO3,M80,Legacy,25,8,0.5690,0.6552,0
+2026-06-08,IEM Cologne Major 2026,Major,Stage 2,BO3,M80,Legacy,25,8,0.569,0.6552,0
 2026-06-09,IEM Cologne Major 2026,Major,Stage 2,BO3,paiN,Monte,19,22,0.5806,0.5714,0
 2026-06-09,IEM Cologne Major 2026,Major,Stage 2,BO3,TYLOO,Legacy,23,8,0.6933,0.6552,0
 2026-06-09,IEM Cologne Major 2026,Major,Stage 2,BO3,BIG,B8,30,15,0.6795,0.5132,0
-2026-06-11,IEM Cologne Major 2026,Major,Stage 3,BO3,9z,PARIVISION,21,10,0.6420,0.4510,1
+2026-06-11,IEM Cologne Major 2026,Major,Stage 3,BO3,9z,PARIVISION,21,10,0.642,0.451,1
 2026-06-11,IEM Cologne Major 2026,Major,Stage 3,BO3,The MongolZ,BETBOOM,9,17,0.5763,0.5962,0
 2026-06-11,IEM Cologne Major 2026,Major,Stage 3,BO3,MOUZ,Legacy,7,8,0.5862,0.6552,1
 2026-06-11,IEM Cologne Major 2026,Major,Stage 3,BO3,Vitality,FUT,1,14,0.8163,0.5849,1
@@ -75,141 +75,141 @@ date,event_name,event_tier,stage,format,team_a,team_b,rank_a,rank_b,winrate_3m_a
 2026-06-11,IEM Cologne Major 2026,Major,Stage 3,BO3,Natus Vincere,Spirit,2,3,0.6351,0.7021,0
 2026-06-12,IEM Cologne Major 2026,Major,Stage 3,BO3,The MongolZ,B8,9,15,0.5763,0.5132,1
 2026-06-12,IEM Cologne Major 2026,Major,Stage 3,BO3,MOUZ,FURIA,7,5,0.5862,0.5094,0
-2026-06-12,IEM Cologne Major 2026,Major,Stage 3,BO3,Monte,PARIVISION,22,10,0.5714,0.4510,1
+2026-06-12,IEM Cologne Major 2026,Major,Stage 3,BO3,Monte,PARIVISION,22,10,0.5714,0.451,1
 2026-06-12,IEM Cologne Major 2026,Major,Stage 3,BO3,G2,FUT,13,14,0.5641,0.5849,1
 2026-06-12,IEM Cologne Major 2026,Major,Stage 3,BO3,Natus Vincere,Legacy,2,8,0.6351,0.6552,1
 2026-06-12,IEM Cologne Major 2026,Major,Stage 3,BO3,Falcons,BETBOOM,4,17,0.6296,0.5962,0
-2026-06-12,IEM Cologne Major 2026,Major,Stage 3,BO3,Vitality,9z,1,21,0.8163,0.6420,0
+2026-06-12,IEM Cologne Major 2026,Major,Stage 3,BO3,Vitality,9z,1,21,0.8163,0.642,0
 2026-06-12,IEM Cologne Major 2026,Major,Stage 3,BO3,Spirit,Aurora,3,6,0.7021,0.5574,1
 2026-06-13,IEM Cologne Major 2026,Major,Stage 3,BO3,B8,FUT,15,14,0.5132,0.5849,0
 2026-06-13,IEM Cologne Major 2026,Major,Stage 3,BO3,Natus Vincere,The MongolZ,2,9,0.6351,0.5763,1
 2026-06-13,IEM Cologne Major 2026,Major,Stage 3,BO3,G2,Aurora,13,6,0.5641,0.5574,0
 2026-06-13,IEM Cologne Major 2026,Major,Stage 3,BO3,Falcons,Monte,4,22,0.6296,0.5714,1
 2026-06-13,IEM Cologne Major 2026,Major,Stage 3,BO3,MOUZ,Vitality,7,1,0.5862,0.8163,0
-2026-06-13,IEM Cologne Major 2026,Major,Stage 3,BO3,PARIVISION,Legacy,10,8,0.4510,0.6552,0
+2026-06-13,IEM Cologne Major 2026,Major,Stage 3,BO3,PARIVISION,Legacy,10,8,0.451,0.6552,0
 2026-06-13,IEM Cologne Major 2026,Major,Stage 3,BO3,FURIA,BETBOOM,5,17,0.5094,0.5962,1
-2026-06-13,IEM Cologne Major 2026,Major,Stage 3,BO3,Spirit,9z,3,21,0.7021,0.6420,1
+2026-06-13,IEM Cologne Major 2026,Major,Stage 3,BO3,Spirit,9z,3,21,0.7021,0.642,1
 2026-06-14,IEM Cologne Major 2026,Major,Stage 3,BO3,The MongolZ,Monte,9,22,0.5763,0.5714,1
 2026-06-14,IEM Cologne Major 2026,Major,Stage 3,BO3,MOUZ,FUT,7,14,0.5862,0.5849,0
-2026-06-14,IEM Cologne Major 2026,Major,Stage 3,BO3,9z,Aurora,21,6,0.6420,0.5574,0
+2026-06-14,IEM Cologne Major 2026,Major,Stage 3,BO3,9z,Aurora,21,6,0.642,0.5574,0
 2026-06-14,IEM Cologne Major 2026,Major,Stage 3,BO3,Vitality,BETBOOM,1,17,0.8163,0.5962,1
 2026-06-14,IEM Cologne Major 2026,Major,Stage 3,BO3,G2,Legacy,13,8,0.5641,0.6552,1
 2026-06-14,IEM Cologne Major 2026,Major,Stage 3,BO3,Natus Vincere,Falcons,2,4,0.6351,0.6296,0
-2026-06-15,IEM Cologne Major 2026,Major,Stage 3,BO3,The MongolZ,9z,9,21,0.5763,0.6420,0
+2026-06-15,IEM Cologne Major 2026,Major,Stage 3,BO3,The MongolZ,9z,9,21,0.5763,0.642,0
 2026-06-15,IEM Cologne Major 2026,Major,Stage 3,BO3,BETBOOM,FUT,17,14,0.5962,0.5849,1
 2026-06-15,IEM Cologne Major 2026,Major,Stage 3,BO3,Natus Vincere,G2,2,13,0.6351,0.5641,0
 2026-06-18,IEM Cologne Major 2026,Major,Playoffs,BO3,Aurora,BETBOOM,7,14,0.5574,0.5962,1
-2026-06-18,IEM Cologne Major 2026,Major,Playoffs,BO3,FURIA,9z,5,15,0.5094,0.6420,1
+2026-06-18,IEM Cologne Major 2026,Major,Playoffs,BO3,FURIA,9z,5,15,0.5094,0.642,1
 2026-06-19,IEM Cologne Major 2026,Major,Playoffs,BO3,G2,Spirit,12,3,0.5641,0.7021,0
 2026-06-19,IEM Cologne Major 2026,Major,Playoffs,BO3,Vitality,Falcons,1,4,0.8163,0.6296,0
 2026-06-20,IEM Cologne Major 2026,Major,Playoffs,BO3,FURIA,Aurora,5,7,0.5094,0.5574,1
 2026-06-20,IEM Cologne Major 2026,Major,Playoffs,BO3,Spirit,Falcons,3,4,0.7021,0.6296,0
 2026-06-21,IEM Cologne Major 2026,Major,Playoffs,BO5,FURIA,Falcons,5,4,0.5094,0.6296,0
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Imperial,Rare Atom,34,52,0.6250,0.5652,1
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,B8,M80,18,31,0.4800,0.6042,0
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Legacy,FlyQuest,7,44,0.5000,0.4138,0
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Imperial,Rare Atom,34,52,0.625,0.5652,1
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,B8,M80,18,31,0.48,0.6042,0
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Legacy,FlyQuest,7,44,0.5,0.4138,0
 2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,PARIVISION,The Huns,24,61,0.7551,0.6923,1
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Ninjas in Pyjamas,NRG,41,33,0.5000,0.7333,0
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Ninjas in Pyjamas,NRG,41,33,0.5,0.7333,0
 2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,GamerLegion,Fluxo,19,42,0.4746,0.5556,0
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,FaZe,Lynn Vision,16,25,0.4717,0.4800,1
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,fnatic,RED Canids,23,71,0.6000,0.5469,1
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Rare Atom,Legacy,52,7,0.5652,0.5000,0
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Imperial,FlyQuest,34,44,0.6250,0.4138,0
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,B8,The Huns,18,61,0.4800,0.6923,1
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,FaZe,Lynn Vision,16,25,0.4717,0.48,1
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,fnatic,RED Canids,23,71,0.6,0.5469,1
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Rare Atom,Legacy,52,7,0.5652,0.5,0
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Imperial,FlyQuest,34,44,0.625,0.4138,0
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,B8,The Huns,18,61,0.48,0.6923,1
 2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,RED Canids,GamerLegion,71,19,0.5469,0.4746,1
 2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,M80,PARIVISION,31,24,0.6042,0.7551,1
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Ninjas in Pyjamas,Lynn Vision,41,25,0.5000,0.4800,1
-2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,fnatic,Fluxo,23,42,0.6000,0.5556,0
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Ninjas in Pyjamas,Lynn Vision,41,25,0.5,0.48,1
+2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,fnatic,Fluxo,23,42,0.6,0.5556,0
 2025-11-24,StarLadder Budapest Major 2025,Major,Stage 1,BO1,FaZe,NRG,16,33,0.4717,0.7333,0
-2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO1,RED Canids,Legacy,71,7,0.5469,0.5000,0
-2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO1,B8,PARIVISION,18,24,0.4800,0.7551,1
-2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO1,fnatic,Imperial,23,34,0.6000,0.6250,1
-2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Ninjas in Pyjamas,FaZe,41,16,0.5000,0.4717,1
+2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO1,RED Canids,Legacy,71,7,0.5469,0.5,0
+2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO1,B8,PARIVISION,18,24,0.48,0.7551,1
+2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO1,fnatic,Imperial,23,34,0.6,0.625,1
+2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO1,Ninjas in Pyjamas,FaZe,41,16,0.5,0.4717,1
 2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO3,Fluxo,FlyQuest,42,44,0.5556,0.4138,0
 2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO3,GamerLegion,Rare Atom,19,52,0.4746,0.5652,1
 2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO3,NRG,M80,33,31,0.7333,0.6042,0
-2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO3,Lynn Vision,The Huns,25,61,0.4800,0.6923,0
-2025-11-26,StarLadder Budapest Major 2025,Major,Stage 1,BO3,Ninjas in Pyjamas,Fluxo,41,42,0.5000,0.5556,1
-2025-11-26,StarLadder Budapest Major 2025,Major,Stage 1,BO3,B8,Legacy,18,7,0.4800,0.5000,1
-2025-11-26,StarLadder Budapest Major 2025,Major,Stage 1,BO3,fnatic,NRG,23,33,0.6000,0.7333,1
+2025-11-25,StarLadder Budapest Major 2025,Major,Stage 1,BO3,Lynn Vision,The Huns,25,61,0.48,0.6923,0
+2025-11-26,StarLadder Budapest Major 2025,Major,Stage 1,BO3,Ninjas in Pyjamas,Fluxo,41,42,0.5,0.5556,1
+2025-11-26,StarLadder Budapest Major 2025,Major,Stage 1,BO3,B8,Legacy,18,7,0.48,0.5,1
+2025-11-26,StarLadder Budapest Major 2025,Major,Stage 1,BO3,fnatic,NRG,23,33,0.6,0.7333,1
 2025-11-26,StarLadder Budapest Major 2025,Major,Stage 1,BO3,FaZe,RED Canids,16,71,0.4717,0.5469,1
-2025-11-26,StarLadder Budapest Major 2025,Major,Stage 1,BO3,Imperial,The Huns,34,61,0.6250,0.6923,1
+2025-11-26,StarLadder Budapest Major 2025,Major,Stage 1,BO3,Imperial,The Huns,34,61,0.625,0.6923,1
 2025-11-26,StarLadder Budapest Major 2025,Major,Stage 1,BO3,GamerLegion,PARIVISION,19,24,0.4746,0.7551,0
 2025-11-27,StarLadder Budapest Major 2025,Major,Stage 1,BO3,FaZe,Fluxo,16,42,0.4717,0.5556,1
-2025-11-27,StarLadder Budapest Major 2025,Major,Stage 1,BO3,NRG,Imperial,33,34,0.7333,0.6250,0
-2025-11-27,StarLadder Budapest Major 2025,Major,Stage 1,BO3,PARIVISION,Legacy,24,7,0.7551,0.5000,1
-2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Ninjas in Pyjamas,Astralis,28,12,0.5000,0.4545,1
-2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,3DMAX,fnatic,13,24,0.5325,0.6000,0
+2025-11-27,StarLadder Budapest Major 2025,Major,Stage 1,BO3,NRG,Imperial,33,34,0.7333,0.625,0
+2025-11-27,StarLadder Budapest Major 2025,Major,Stage 1,BO3,PARIVISION,Legacy,24,7,0.7551,0.5,1
+2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Ninjas in Pyjamas,Astralis,28,12,0.5,0.4545,1
+2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,3DMAX,fnatic,13,24,0.5325,0.6,0
 2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,TYLOO,PARIVISION,36,19,0.3514,0.7551,1
 2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,FaZe,Passion UA,17,27,0.4717,0.4912,1
 2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Aurora,M80,4,25,0.5246,0.6042,1
-2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Natus Vincere,FlyQuest,10,26,0.5800,0.4138,1
-2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Liquid,B8,8,16,0.5763,0.4800,0
-2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,MIBR,Imperial,35,33,0.6364,0.6250,0
-2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Ninjas in Pyjamas,TYLOO,28,36,0.5000,0.3514,1
+2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Natus Vincere,FlyQuest,10,26,0.58,0.4138,1
+2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Liquid,B8,8,16,0.5763,0.48,0
+2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,MIBR,Imperial,35,33,0.6364,0.625,0
+2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Ninjas in Pyjamas,TYLOO,28,36,0.5,0.3514,1
 2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,3DMAX,FlyQuest,13,26,0.5325,0.4138,1
-2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Natus Vincere,Imperial,10,33,0.5800,0.6250,1
+2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Natus Vincere,Imperial,10,33,0.58,0.625,1
 2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Astralis,M80,12,25,0.4545,0.6042,0
 2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,MIBR,Passion UA,35,27,0.6364,0.4912,0
 2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,FaZe,Aurora,17,4,0.4717,0.5246,1
 2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Liquid,PARIVISION,8,19,0.5763,0.7551,0
-2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,fnatic,B8,24,16,0.6000,0.4800,0
+2025-11-29,StarLadder Budapest Major 2025,Major,Stage 2,BO1,fnatic,B8,24,16,0.6,0.48,0
 2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO1,3DMAX,Passion UA,13,27,0.5325,0.4912,1
 2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO1,TYLOO,M80,36,25,0.3514,0.6042,0
-2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO1,fnatic,Imperial,24,33,0.6000,0.6250,0
+2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO1,fnatic,Imperial,24,33,0.6,0.625,0
 2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO1,Aurora,PARIVISION,4,19,0.5246,0.7551,0
 2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Astralis,FlyQuest,12,26,0.4545,0.4138,1
-2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Ninjas in Pyjamas,FaZe,28,17,0.5000,0.4717,0
+2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Ninjas in Pyjamas,FaZe,28,17,0.5,0.4717,0
 2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Liquid,MIBR,8,35,0.5763,0.6364,1
-2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Natus Vincere,B8,10,16,0.5800,0.4800,1
-2025-12-01,StarLadder Budapest Major 2025,Major,Stage 2,BO3,fnatic,Passion UA,24,27,0.6000,0.4912,0
-2025-12-01,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Ninjas in Pyjamas,PARIVISION,28,19,0.5000,0.7551,0
+2025-11-30,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Natus Vincere,B8,10,16,0.58,0.48,1
+2025-12-01,StarLadder Budapest Major 2025,Major,Stage 2,BO3,fnatic,Passion UA,24,27,0.6,0.4912,0
+2025-12-01,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Ninjas in Pyjamas,PARIVISION,28,19,0.5,0.7551,0
 2025-12-01,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Astralis,Aurora,12,4,0.4545,0.5246,1
-2025-12-01,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Imperial,M80,33,25,0.6250,0.6042,1
+2025-12-01,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Imperial,M80,33,25,0.625,0.6042,1
 2025-12-01,StarLadder Budapest Major 2025,Major,Stage 2,BO3,TYLOO,Liquid,36,8,0.3514,0.5763,0
-2025-12-01,StarLadder Budapest Major 2025,Major,Stage 2,BO3,3DMAX,B8,13,16,0.5325,0.4800,0
+2025-12-01,StarLadder Budapest Major 2025,Major,Stage 2,BO3,3DMAX,B8,13,16,0.5325,0.48,0
 2025-12-02,StarLadder Budapest Major 2025,Major,Stage 2,BO3,M80,Passion UA,25,27,0.6042,0.4912,0
 2025-12-02,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Liquid,Astralis,8,12,0.5763,0.4545,1
-2025-12-02,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Ninjas in Pyjamas,3DMAX,28,13,0.5000,0.5325,0
+2025-12-02,StarLadder Budapest Major 2025,Major,Stage 2,BO3,Ninjas in Pyjamas,3DMAX,28,13,0.5,0.5325,0
 2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,MOUZ,PARIVISION,4,17,0.5952,0.7551,1
-2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,The MongolZ,Imperial,5,29,0.5224,0.6250,0
+2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,The MongolZ,Imperial,5,29,0.5224,0.625,0
 2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,G2,Passion UA,11,25,0.5667,0.4912,1
 2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Liquid,Spirit,10,8,0.5763,0.5429,0
 2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,paiN,3DMAX,18,16,0.4894,0.5325,1
 2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,FaZe,Vitality,14,3,0.4717,0.6061,1
-2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Natus Vincere,FURIA,7,1,0.5800,0.7126,0
-2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,B8,Falcons,12,2,0.4800,0.7143,1
+2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Natus Vincere,FURIA,7,1,0.58,0.7126,0
+2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,B8,Falcons,12,2,0.48,0.7143,1
 2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,paiN,G2,18,11,0.4894,0.5667,0
 2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,3DMAX,Vitality,16,3,0.5325,0.6061,0
 2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Falcons,Passion UA,2,25,0.7143,0.4912,1
 2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,FaZe,Spirit,14,8,0.4717,0.5429,0
-2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,MOUZ,B8,4,12,0.5952,0.4800,1
+2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,MOUZ,B8,4,12,0.5952,0.48,1
 2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Liquid,The MongolZ,10,5,0.5763,0.5224,0
-2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Natus Vincere,PARIVISION,7,17,0.5800,0.7551,1
-2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,FURIA,Imperial,1,29,0.7126,0.6250,1
-2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Vitality,B8,3,12,0.6061,0.4800,1
+2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Natus Vincere,PARIVISION,7,17,0.58,0.7551,1
+2025-12-04,StarLadder Budapest Major 2025,Major,Stage 3,BO1,FURIA,Imperial,1,29,0.7126,0.625,1
+2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Vitality,B8,3,12,0.6061,0.48,1
 2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO1,The MongolZ,FaZe,5,14,0.5224,0.4717,1
-2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Imperial,Falcons,29,2,0.6250,0.7143,0
-2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Natus Vincere,paiN,7,18,0.5800,0.4894,1
+2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Imperial,Falcons,29,2,0.625,0.7143,0
+2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO1,Natus Vincere,paiN,7,18,0.58,0.4894,1
 2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO3,Liquid,Passion UA,10,25,0.5763,0.4912,0
 2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO3,MOUZ,Spirit,4,8,0.5952,0.5429,0
 2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO3,3DMAX,PARIVISION,16,17,0.5325,0.7551,1
 2025-12-05,StarLadder Budapest Major 2025,Major,Stage 3,BO3,G2,FURIA,11,1,0.5667,0.7126,0
-2025-12-06,StarLadder Budapest Major 2025,Major,Stage 3,BO3,Natus Vincere,Vitality,7,3,0.5800,0.6061,0
-2025-12-06,StarLadder Budapest Major 2025,Major,Stage 3,BO3,paiN,B8,18,12,0.4894,0.4800,0
-2025-12-06,StarLadder Budapest Major 2025,Major,Stage 3,BO3,Imperial,Passion UA,29,25,0.6250,0.4912,0
+2025-12-06,StarLadder Budapest Major 2025,Major,Stage 3,BO3,Natus Vincere,Vitality,7,3,0.58,0.6061,0
+2025-12-06,StarLadder Budapest Major 2025,Major,Stage 3,BO3,paiN,B8,18,12,0.4894,0.48,0
+2025-12-06,StarLadder Budapest Major 2025,Major,Stage 3,BO3,Imperial,Passion UA,29,25,0.625,0.4912,0
 2025-12-06,StarLadder Budapest Major 2025,Major,Stage 3,BO3,MOUZ,Falcons,4,2,0.5952,0.7143,1
 2025-12-06,StarLadder Budapest Major 2025,Major,Stage 3,BO3,3DMAX,FaZe,16,14,0.5325,0.4717,0
 2025-12-06,StarLadder Budapest Major 2025,Major,Stage 3,BO3,G2,The MongolZ,11,5,0.5667,0.5224,0
-2025-12-07,StarLadder Budapest Major 2025,Major,Stage 3,BO3,Natus Vincere,B8,7,12,0.5800,0.4800,1
+2025-12-07,StarLadder Budapest Major 2025,Major,Stage 3,BO3,Natus Vincere,B8,7,12,0.58,0.48,1
 2025-12-07,StarLadder Budapest Major 2025,Major,Stage 3,BO3,FaZe,Passion UA,14,25,0.4717,0.4912,1
 2025-12-07,StarLadder Budapest Major 2025,Major,Stage 3,BO3,G2,Falcons,11,2,0.5667,0.7143,0
 2025-12-11,StarLadder Budapest Major 2025,Major,Playoffs,BO3,Spirit,Falcons,8,2,0.5429,0.7143,1
 2025-12-11,StarLadder Budapest Major 2025,Major,Playoffs,BO3,The MongolZ,Vitality,5,3,0.5224,0.6061,0
 2025-12-12,StarLadder Budapest Major 2025,Major,Playoffs,BO3,MOUZ,FaZe,4,14,0.5952,0.4717,0
-2025-12-12,StarLadder Budapest Major 2025,Major,Playoffs,BO3,Natus Vincere,FURIA,7,1,0.5800,0.7126,1
+2025-12-12,StarLadder Budapest Major 2025,Major,Playoffs,BO3,Natus Vincere,FURIA,7,1,0.58,0.7126,1
 2025-12-13,StarLadder Budapest Major 2025,Major,Playoffs,BO3,Spirit,Vitality,8,3,0.5429,0.6061,0
-2025-12-13,StarLadder Budapest Major 2025,Major,Playoffs,BO3,Natus Vincere,FaZe,7,14,0.5800,0.4717,0
+2025-12-13,StarLadder Budapest Major 2025,Major,Playoffs,BO3,Natus Vincere,FaZe,7,14,0.58,0.4717,0
 2025-12-14,StarLadder Budapest Major 2025,Major,Playoffs,BO5,FaZe,Vitality,14,3,0.4717,0.6061,0
 2025-06-03,BLAST.tv Austin Major 2025,Major,Stage 1,BO1,Complexity,OG,17,38,0.7292,0.6163,0
 2025-06-03,BLAST.tv Austin Major 2025,Major,Stage 1,BO1,HEROIC,Chinggis Warriors,13,40,0.6552,0.5823,1
@@ -246,71 +246,71 @@ date,event_name,event_tier,stage,format,team_a,team_b,rank_a,rank_b,winrate_3m_a
 2025-06-06,BLAST.tv Austin Major 2025,Major,Stage 1,BO3,TYLOO,FlyQuest,18,24,0.6389,0.4722,1
 2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,FaZe,HEROIC,11,7,0.5217,0.6552,1
 2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,B8,Falcons,19,4,0.6286,0.5663,1
-2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,Virtus.pro,OG,16,28,0.4390,0.6163,1
-2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,3DMAX,BETBOOM,13,30,0.5000,0.5854,1
+2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,Virtus.pro,OG,16,28,0.439,0.6163,1
+2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,3DMAX,BETBOOM,13,30,0.5,0.5854,1
 2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,FURIA,Lynn Vision,15,21,0.4407,0.7083,1
 2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,paiN,Nemiga,25,34,0.2791,0.5571,1
 2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,MIBR,Legacy,20,39,0.4571,0.6622,0
-2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,TYLOO,M80,17,51,0.6389,0.5000,1
-2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,Virtus.pro,B8,16,19,0.4390,0.6286,1
+2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,TYLOO,M80,17,51,0.6389,0.5,1
+2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,Virtus.pro,B8,16,19,0.439,0.6286,1
 2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,paiN,FURIA,25,15,0.2791,0.4407,1
-2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,3DMAX,Legacy,13,39,0.5000,0.6622,0
+2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,3DMAX,Legacy,13,39,0.5,0.6622,0
 2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,TYLOO,FaZe,17,11,0.6389,0.5217,0
 2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,HEROIC,BETBOOM,7,30,0.6552,0.5854,1
 2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,Lynn Vision,Falcons,21,4,0.7083,0.5663,1
-2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,OG,M80,28,51,0.6163,0.5000,0
+2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,OG,M80,28,51,0.6163,0.5,0
 2025-06-07,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,Nemiga,MIBR,34,20,0.5571,0.4571,1
 2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,TYLOO,Lynn Vision,17,21,0.6389,0.7083,0
-2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,3DMAX,Nemiga,13,34,0.5000,0.5571,1
-2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,FURIA,M80,15,51,0.4407,0.5000,1
+2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,3DMAX,Nemiga,13,34,0.5,0.5571,1
+2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,FURIA,M80,15,51,0.4407,0.5,1
 2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO1,HEROIC,B8,7,19,0.6552,0.6286,0
 2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,FaZe,Legacy,11,39,0.5217,0.6622,0
-2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,paiN,Virtus.pro,25,16,0.2791,0.4390,0
+2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,paiN,Virtus.pro,25,16,0.2791,0.439,0
 2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,MIBR,BETBOOM,20,30,0.4571,0.5854,1
 2025-06-08,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,OG,Falcons,28,4,0.6163,0.5663,0
-2025-06-09,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,Nemiga,M80,34,51,0.5571,0.5000,1
+2025-06-09,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,Nemiga,M80,34,51,0.5571,0.5,1
 2025-06-09,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,TYLOO,HEROIC,17,7,0.6389,0.6552,0
 2025-06-09,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,paiN,Lynn Vision,25,21,0.2791,0.7083,1
 2025-06-09,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,FURIA,B8,15,19,0.4407,0.6286,1
 2025-06-09,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,MIBR,Falcons,20,4,0.4571,0.5663,1
-2025-06-09,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,3DMAX,FaZe,13,11,0.5000,0.5217,1
+2025-06-09,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,3DMAX,FaZe,13,11,0.5,0.5217,1
 2025-06-10,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,HEROIC,Nemiga,7,34,0.6552,0.5571,0
 2025-06-10,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,Lynn Vision,B8,21,19,0.7083,0.6286,1
 2025-06-10,BLAST.tv Austin Major 2025,Major,Stage 2,BO3,FaZe,MIBR,11,20,0.5217,0.4571,1
 2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Vitality,Legacy,1,26,0.8209,0.6622,0
-2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,MOUZ,Virtus.pro,2,15,0.6094,0.4390,0
-2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,paiN,Spirit,22,3,0.2791,0.7400,0
-2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,3DMAX,G2,12,7,0.5000,0.5738,1
+2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,MOUZ,Virtus.pro,2,15,0.6094,0.439,0
+2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,paiN,Spirit,22,3,0.2791,0.74,0
+2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,3DMAX,G2,12,7,0.5,0.5738,1
 2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,FaZe,Aurora,11,6,0.5217,0.5702,0
 2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,The MongolZ,FURIA,5,16,0.5797,0.4407,0
 2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Natus Vincere,Nemiga,9,27,0.5455,0.5571,1
 2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Liquid,Lynn Vision,14,21,0.3913,0.7083,0
 2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,FURIA,Aurora,16,6,0.4407,0.5702,1
-2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Virtus.pro,Legacy,15,26,0.4390,0.6622,1
-2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Spirit,Lynn Vision,3,21,0.7400,0.7083,1
-2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Natus Vincere,3DMAX,9,12,0.5455,0.5000,1
+2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Virtus.pro,Legacy,15,26,0.439,0.6622,1
+2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Spirit,Lynn Vision,3,21,0.74,0.7083,1
+2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Natus Vincere,3DMAX,9,12,0.5455,0.5,1
 2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,MOUZ,FaZe,2,11,0.6094,0.5217,0
 2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Nemiga,Vitality,27,1,0.5571,0.8209,0
 2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,Liquid,The MongolZ,14,5,0.3913,0.5797,0
 2025-06-12,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,paiN,G2,22,7,0.2791,0.5738,0
-2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,3DMAX,Vitality,12,1,0.5000,0.8209,0
+2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,3DMAX,Vitality,12,1,0.5,0.8209,0
 2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,FaZe,Legacy,11,26,0.5217,0.6622,1
 2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,G2,Aurora,7,6,0.5738,0.5702,1
 2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO1,The MongolZ,Lynn Vision,5,21,0.5797,0.7083,1
-2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,Virtus.pro,FURIA,15,16,0.4390,0.4407,0
-2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,Natus Vincere,Spirit,9,3,0.5455,0.7400,0
+2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,Virtus.pro,FURIA,15,16,0.439,0.4407,0
+2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,Natus Vincere,Spirit,9,3,0.5455,0.74,0
 2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,paiN,Nemiga,22,27,0.2791,0.5571,1
 2025-06-13,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,MOUZ,Liquid,2,14,0.6094,0.3913,1
 2025-06-14,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,Lynn Vision,Legacy,21,26,0.7083,0.6622,0
-2025-06-14,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,paiN,3DMAX,22,12,0.2791,0.5000,1
+2025-06-14,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,paiN,3DMAX,22,12,0.2791,0.5,1
 2025-06-14,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,The MongolZ,FaZe,5,11,0.5797,0.5217,0
 2025-06-14,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,MOUZ,Aurora,2,6,0.6094,0.5702,1
-2025-06-14,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,Virtus.pro,Vitality,15,1,0.4390,0.8209,0
+2025-06-14,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,Virtus.pro,Vitality,15,1,0.439,0.8209,0
 2025-06-14,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,Natus Vincere,G2,9,7,0.5455,0.5738,1
 2025-06-15,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,MOUZ,Legacy,2,26,0.6094,0.6622,1
 2025-06-15,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,G2,The MongolZ,7,5,0.5738,0.5797,0
-2025-06-15,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,paiN,Virtus.pro,22,15,0.2791,0.4390,1
-2025-06-19,BLAST.tv Austin Major 2025,Major,Playoffs,BO3,MOUZ,Spirit,2,3,0.6094,0.7400,1
+2025-06-15,BLAST.tv Austin Major 2025,Major,Stage 3,BO3,paiN,Virtus.pro,22,15,0.2791,0.439,1
+2025-06-19,BLAST.tv Austin Major 2025,Major,Playoffs,BO3,MOUZ,Spirit,2,3,0.6094,0.74,1
 2025-06-20,BLAST.tv Austin Major 2025,Major,Playoffs,BO3,paiN,FURIA,22,16,0.2791,0.4407,1
 2025-06-20,BLAST.tv Austin Major 2025,Major,Playoffs,BO3,Natus Vincere,Vitality,9,1,0.5455,0.8209,0
 2025-06-20,BLAST.tv Austin Major 2025,Major,Playoffs,BO3,The MongolZ,FaZe,5,11,0.5797,0.5217,1
@@ -348,7 +348,7 @@ date,event_name,event_tier,stage,format,team_a,team_b,rank_a,rank_b,winrate_3m_a
 2026-11-08,IEM Beijing 2026,S-Tier LAN,Playoffs,BO3,Natus Vincere,BETBOOM,10,7,0.4894,0.5217,1
 2026-11-08,IEM Beijing 2026,S-Tier LAN,Playoffs,BO5,MOUZ,The MongolZ,4,15,0.6471,0.5263,1
 2026-10-24,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,TYLOO,FUT,35,10,0.5333,0.5185,0
-2026-10-24,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,The MongolZ,Aurora,20,5,0.6000,0.6230,1
+2026-10-24,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,The MongolZ,Aurora,20,5,0.6,0.623,1
 2026-10-24,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,MOUZ,Liquid,4,27,0.6441,0.6212,0
 2026-10-24,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Spirit,BETBOOM,1,9,0.6667,0.4865,0
 2026-10-24,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Nemiga,Legacy,24,7,0.6964,0.6038,1
@@ -357,14 +357,14 @@ date,event_name,event_tier,stage,format,team_a,team_b,rank_a,rank_b,winrate_3m_a
 2026-10-24,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Natus Vincere,G2,11,8,0.4516,0.5192,1
 2026-10-25,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,TYLOO,Spirit,35,1,0.5333,0.6667,0
 2026-10-25,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Liquid,FUT,27,10,0.6212,0.5185,0
-2026-10-25,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,The MongolZ,Vitality,20,2,0.6000,0.6786,0
+2026-10-25,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,The MongolZ,Vitality,20,2,0.6,0.6786,0
 2026-10-25,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Nemiga,BETBOOM,24,9,0.6964,0.4865,0
 2026-10-25,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,MOUZ,9z,4,15,0.6441,0.3714,1
-2026-10-25,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,G2,Aurora,8,5,0.5192,0.6230,0
+2026-10-25,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,G2,Aurora,8,5,0.5192,0.623,0
 2026-10-25,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Legacy,DENDELE,7,41,0.6038,0.5741,1
 2026-10-25,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Natus Vincere,FURIA,11,3,0.4516,0.5467,1
-2026-10-26,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,MOUZ,The MongolZ,4,20,0.6441,0.6000,1
-2026-10-26,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Nemiga,Aurora,24,5,0.6964,0.6230,0
+2026-10-26,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,MOUZ,The MongolZ,4,20,0.6441,0.6,1
+2026-10-26,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Nemiga,Aurora,24,5,0.6964,0.623,0
 2026-10-26,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Vitality,FUT,2,10,0.6786,0.5185,0
 2026-10-26,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,TYLOO,9z,35,15,0.5333,0.3714,1
 2026-10-26,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Liquid,Legacy,27,7,0.6212,0.6038,1
@@ -372,17 +372,17 @@ date,event_name,event_tier,stage,format,team_a,team_b,rank_a,rank_b,winrate_3m_a
 2026-10-26,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Natus Vincere,BETBOOM,11,9,0.4516,0.4865,0
 2026-10-26,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,G2,DENDELE,8,41,0.5192,0.5741,0
 2026-10-27,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Nemiga,DENDELE,21,49,0.6964,0.5741,1
-2026-10-27,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Liquid,Aurora,23,5,0.6212,0.6230,0
-2026-10-27,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,The MongolZ,Legacy,16,8,0.6000,0.6038,1
+2026-10-27,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Liquid,Aurora,23,5,0.6212,0.623,0
+2026-10-27,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,The MongolZ,Legacy,16,8,0.6,0.6038,1
 2026-10-27,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,MOUZ,Spirit,4,1,0.6441,0.6667,1
 2026-10-27,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,TYLOO,FURIA,32,3,0.5333,0.5467,0
 2026-10-27,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Natus Vincere,Vitality,11,2,0.4516,0.6786,0
-2026-10-28,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,The MongolZ,Nemiga,16,21,0.6000,0.6964,0
+2026-10-28,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,The MongolZ,Nemiga,16,21,0.6,0.6964,0
 2026-10-28,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Liquid,FURIA,23,3,0.6212,0.5467,0
 2026-10-28,PGL Masters Bucharest 2026,S-Tier LAN,Groups,BO3,Natus Vincere,Spirit,11,1,0.4516,0.6667,1
 2026-10-29,PGL Masters Bucharest 2026,S-Tier LAN,Playoffs,BO3,Nemiga,FUT,21,7,0.6964,0.5185,1
 2026-10-29,PGL Masters Bucharest 2026,S-Tier LAN,Playoffs,BO3,Natus Vincere,Vitality,11,2,0.4516,0.6786,0
-2026-10-29,PGL Masters Bucharest 2026,S-Tier LAN,Playoffs,BO3,MOUZ,Aurora,4,5,0.6441,0.6230,1
+2026-10-29,PGL Masters Bucharest 2026,S-Tier LAN,Playoffs,BO3,MOUZ,Aurora,4,5,0.6441,0.623,1
 2026-10-29,PGL Masters Bucharest 2026,S-Tier LAN,Playoffs,BO3,FURIA,BETBOOM,3,9,0.5467,0.4865,1
 2026-10-30,PGL Masters Bucharest 2026,S-Tier LAN,Playoffs,BO3,Nemiga,Vitality,21,2,0.6964,0.6786,1
 2026-10-30,PGL Masters Bucharest 2026,S-Tier LAN,Playoffs,BO3,MOUZ,FURIA,4,3,0.6441,0.5467,0
@@ -390,55 +390,87 @@ date,event_name,event_tier,stage,format,team_a,team_b,rank_a,rank_b,winrate_3m_a
 2026-10-31,PGL Masters Bucharest 2026,S-Tier LAN,Playoffs,BO5,Nemiga,FURIA,21,3,0.6964,0.5467,0
 2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,TYLOO,Falcons,33,5,0.6571,0.5652,0
 2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,PARIVISION,Legacy,21,6,0.4583,0.6857,1
-2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Vitality,1win,2,42,0.6250,0.5698,1
-2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Spirit,ShindeN,1,77,0.7500,0.5091,1
-2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,9z,Aurora,17,9,0.5000,0.6190,0
-2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,MOUZ,M80,4,25,0.6383,0.5510,1
+2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Vitality,1win,2,42,0.625,0.5698,1
+2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Spirit,ShindeN,1,77,0.75,0.5091,1
+2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,9z,Aurora,17,9,0.5,0.619,0
+2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,MOUZ,M80,4,25,0.6383,0.551,1
 2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Natus Vincere,G2,10,8,0.3889,0.5556,1
 2026-10-03,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,FURIA,BETBOOM,3,15,0.5102,0.5294,1
 2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Legacy,ShindeN,6,77,0.6857,0.5091,1
-2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Spirit,PARIVISION,1,21,0.7500,0.4583,1
-2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,TYLOO,9z,33,17,0.6571,0.5000,0
-2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Falcons,Aurora,5,9,0.5652,0.6190,1
+2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Spirit,PARIVISION,1,21,0.75,0.4583,1
+2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,TYLOO,9z,33,17,0.6571,0.5,0
+2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Falcons,Aurora,5,9,0.5652,0.619,1
 2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,MOUZ,FURIA,4,3,0.6383,0.5102,1
 2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,G2,1win,8,42,0.5556,0.5698,0
-2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Natus Vincere,Vitality,10,2,0.3889,0.6250,0
-2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,M80,BETBOOM,25,15,0.5510,0.5294,0
+2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Natus Vincere,Vitality,10,2,0.3889,0.625,0
+2026-10-04,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,M80,BETBOOM,25,15,0.551,0.5294,0
 2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,G2,ShindeN,8,77,0.5556,0.5091,1
 2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,FURIA,PARIVISION,3,21,0.5102,0.4583,1
 2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,1win,Legacy,42,6,0.5698,0.6857,1
-2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Natus Vincere,9z,10,17,0.3889,0.5000,1
-2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,MOUZ,Spirit,4,1,0.6383,0.7500,1
-2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,TYLOO,M80,33,25,0.6571,0.5510,0
-2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Vitality,Falcons,2,5,0.6250,0.5652,1
-2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Aurora,BETBOOM,9,13,0.6190,0.5294,1
-2026-10-06,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Spirit,1win,1,33,0.7500,0.5698,0
+2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Natus Vincere,9z,10,17,0.3889,0.5,1
+2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,MOUZ,Spirit,4,1,0.6383,0.75,1
+2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,TYLOO,M80,33,25,0.6571,0.551,0
+2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Vitality,Falcons,2,5,0.625,0.5652,1
+2026-10-05,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Aurora,BETBOOM,9,13,0.619,0.5294,1
+2026-10-06,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Spirit,1win,1,33,0.75,0.5698,0
 2026-10-06,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,G2,PARIVISION,7,20,0.5556,0.4583,0
-2026-10-06,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,9z,BETBOOM,16,13,0.5000,0.5294,1
-2026-10-06,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,FURIA,Aurora,4,9,0.5102,0.6190,0
-2026-10-06,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,M80,Legacy,27,6,0.5510,0.6857,1
+2026-10-06,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,9z,BETBOOM,16,13,0.5,0.5294,1
+2026-10-06,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,FURIA,Aurora,4,9,0.5102,0.619,0
+2026-10-06,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,M80,Legacy,27,6,0.551,0.6857,1
 2026-10-06,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Natus Vincere,Falcons,10,5,0.3889,0.5652,0
-2026-10-07,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,FURIA,9z,4,16,0.5102,0.5000,1
+2026-10-07,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,FURIA,9z,4,16,0.5102,0.5,1
 2026-10-07,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Natus Vincere,PARIVISION,10,20,0.3889,0.4583,0
-2026-10-07,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Spirit,M80,1,27,0.7500,0.5510,1
-2026-10-09,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,1win,Aurora,33,9,0.5698,0.6190,0
-2026-10-09,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,Vitality,PARIVISION,2,20,0.6250,0.4583,1
+2026-10-07,ESL Pro League Season 24,S-Tier LAN,Groups,BO3,Spirit,M80,1,27,0.75,0.551,1
+2026-10-09,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,1win,Aurora,33,9,0.5698,0.619,0
+2026-10-09,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,Vitality,PARIVISION,2,20,0.625,0.4583,1
 2026-10-09,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,MOUZ,FURIA,3,4,0.6383,0.5102,1
-2026-10-09,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,Spirit,Falcons,1,5,0.7500,0.5652,1
-2026-10-10,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,Vitality,Aurora,2,9,0.6250,0.6190,1
-2026-10-10,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,MOUZ,Spirit,3,1,0.6383,0.7500,1
-2026-10-11,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,Spirit,Aurora,1,9,0.7500,0.6190,0
-2026-10-11,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO5,MOUZ,Vitality,3,2,0.6383,0.6250,0
+2026-10-09,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,Spirit,Falcons,1,5,0.75,0.5652,1
+2026-10-10,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,Vitality,Aurora,2,9,0.625,0.619,1
+2026-10-10,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,MOUZ,Spirit,3,1,0.6383,0.75,1
+2026-10-11,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO3,Spirit,Aurora,1,9,0.75,0.619,0
+2026-10-11,ESL Pro League Season 24,S-Tier LAN,Playoffs,BO5,MOUZ,Vitality,3,2,0.6383,0.625,0
 2026-11-11,BLAST Rivals 2026 Season 2,S-Tier LAN,Groups,BO3,FURIA,Legacy,2,14,0.5714,0.5373,1
-2026-11-11,BLAST Rivals 2026 Season 2,S-Tier LAN,Groups,BO3,Vitality,Falcons,3,6,0.6714,0.5660,1
+2026-11-11,BLAST Rivals 2026 Season 2,S-Tier LAN,Groups,BO3,Vitality,Falcons,3,6,0.6714,0.566,1
 2026-11-11,BLAST Rivals 2026 Season 2,S-Tier LAN,Groups,BO3,Spirit,FUT,4,9,0.6452,0.5882,1
 2026-11-11,BLAST Rivals 2026 Season 2,S-Tier LAN,Groups,BO3,MOUZ,G2,1,12,0.6933,0.4762,0
-2026-11-12,BLAST Rivals 2026 Season 2,S-Tier LAN,Groups,BO3,Falcons,Legacy,6,14,0.5660,0.5373,1
+2026-11-12,BLAST Rivals 2026 Season 2,S-Tier LAN,Groups,BO3,Falcons,Legacy,6,14,0.566,0.5373,1
 2026-11-12,BLAST Rivals 2026 Season 2,S-Tier LAN,Groups,BO3,FURIA,Vitality,2,3,0.5714,0.6714,1
 2026-11-12,BLAST Rivals 2026 Season 2,S-Tier LAN,Groups,BO3,MOUZ,FUT,1,9,0.6933,0.5882,1
 2026-11-12,BLAST Rivals 2026 Season 2,S-Tier LAN,Groups,BO3,G2,Spirit,12,4,0.4762,0.6452,0
 2026-11-13,BLAST Rivals 2026 Season 2,S-Tier LAN,Playoffs,BO3,MOUZ,Vitality,1,3,0.6933,0.6714,1
-2026-11-13,BLAST Rivals 2026 Season 2,S-Tier LAN,Playoffs,BO3,G2,Falcons,12,6,0.4762,0.5660,0
+2026-11-13,BLAST Rivals 2026 Season 2,S-Tier LAN,Playoffs,BO3,G2,Falcons,12,6,0.4762,0.566,0
 2026-11-14,BLAST Rivals 2026 Season 2,S-Tier LAN,Playoffs,BO3,MOUZ,Spirit,1,4,0.6933,0.6452,0
-2026-11-14,BLAST Rivals 2026 Season 2,S-Tier LAN,Playoffs,BO3,FURIA,Falcons,2,6,0.5714,0.5660,1
+2026-11-14,BLAST Rivals 2026 Season 2,S-Tier LAN,Playoffs,BO3,FURIA,Falcons,2,6,0.5714,0.566,1
 2026-11-15,BLAST Rivals 2026 Season 2,S-Tier LAN,Playoffs,BO5,Spirit,FURIA,4,2,0.6452,0.5714,0
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,HEROIC,Imperial,18,35,0.651,0.683,1
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,9z,Lynn Vision,24,56,0.3,0.659,0
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,Ninjas in Pyjamas,M80,15,25,0.584,0.5,1
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,100 Thieves,Chinggis Warriors,23,55,0.687,0.579,1
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,Liquid,BC.Game,21,45,0.547,0.525,1
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,PARIVISION,DENDELE,16,29,0.446,0.576,1
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,FaZe,Wildcard,20,38,0.5,0.56,0
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,Eternal Fire,FlyQuest,22,48,0.623,0.845,0
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,HEROIC,Chinggis Warriors,18,55,0.651,0.579,1
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,Ninjas in Pyjamas,Lynn Vision,15,56,0.584,0.659,1
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,9z,M80,24,25,0.3,0.5,0
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,100 Thieves,Imperial,23,35,0.687,0.683,0
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,Eternal Fire,DENDELE,22,29,0.623,0.576,1
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,PARIVISION,FlyQuest,16,48,0.446,0.845,0
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,Liquid,Wildcard,21,38,0.547,0.56,1
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,FaZe,BC.Game,20,45,0.5,0.525,1
+2026-11-25,PGL Major Singapore 2026,Major,Stage 1,BO1,Eternal Fire,100 Thieves,22,23,0.623,0.687,1
+2026-11-25,PGL Major Singapore 2026,Major,Stage 1,BO1,HEROIC,M80,18,25,0.651,0.5,0
+2026-11-25,PGL Major Singapore 2026,Major,Stage 1,BO1,Wildcard,Lynn Vision,38,56,0.56,0.659,0
+2026-11-25,PGL Major Singapore 2026,Major,Stage 1,BO1,PARIVISION,FaZe,16,20,0.446,0.5,1
+2026-11-25,PGL Major Singapore 2026,Major,Stage 1,BO3,9z,DENDELE,24,29,0.3,0.576,1
+2026-11-25,PGL Major Singapore 2026,Major,Stage 1,BO3,Imperial,FlyQuest,35,48,0.683,0.845,0
+2026-11-25,PGL Major Singapore 2026,Major,Stage 1,BO3,Ninjas in Pyjamas,Liquid,15,21,0.584,0.547,1
+2026-11-25,PGL Major Singapore 2026,Major,Stage 1,BO3,BC.Game,Chinggis Warriors,45,55,0.525,0.579,0
+2026-11-26,PGL Major Singapore 2026,Major,Stage 1,BO3,M80,Eternal Fire,25,22,0.5,0.623,0
+2026-11-26,PGL Major Singapore 2026,Major,Stage 1,BO3,HEROIC,FaZe,18,20,0.651,0.5,1
+2026-11-26,PGL Major Singapore 2026,Major,Stage 1,BO3,Lynn Vision,PARIVISION,56,16,0.659,0.446,0
+2026-11-26,PGL Major Singapore 2026,Major,Stage 1,BO3,100 Thieves,9z,23,24,0.687,0.3,1
+2026-11-26,PGL Major Singapore 2026,Major,Stage 1,BO3,Imperial,Liquid,35,21,0.683,0.547,0
+2026-11-26,PGL Major Singapore 2026,Major,Stage 1,BO3,Wildcard,Chinggis Warriors,38,55,0.56,0.579,1
+2026-11-27,PGL Major Singapore 2026,Major,Stage 1,BO3,Lynn Vision,HEROIC,56,18,0.659,0.651,1
+2026-11-27,PGL Major Singapore 2026,Major,Stage 1,BO3,Imperial,Wildcard,35,38,0.683,0.56,1

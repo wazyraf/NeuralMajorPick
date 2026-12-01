@@ -1,4 +1,5 @@
 import datetime as dt
+import os
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -11,6 +12,10 @@ from src.fantasy_optimizer import (
 )
 from src.v4_inference import (
     ACTIVE_MAPS,
+    SINGAPORE_S1_R1_PAIRS,
+    SINGAPORE_S1_SEEDS,
+    SINGAPORE_S2_R1_PAIRS,
+    STAGE_2_SEEDS,
     build_singapore_teams_df,
     fit_v4_model,
     load_map_pool,
@@ -23,6 +28,116 @@ from src.v4_inference import (
 st.set_page_config(page_title="CS2 Predictor V4 + Veto + Fantasy — Singapore 2026", layout="wide")
 st.title("CS2 Match, Swiss Pick'Em & HLTV Fantasy — V4 (Singapore 2026)")
 
+
+def _file_sig(path: str) -> tuple[str, float, int]:
+    if not path or not os.path.exists(path):
+        return (path or "", 0.0, 0)
+    stt = os.stat(path)
+    return (os.path.abspath(path), float(stt.st_mtime), int(stt.st_size))
+
+
+def _parse_r1_pairs(raw_text: str) -> tuple[tuple[str, str], ...] | None:
+    pairs: list[tuple[str, str]] = []
+    for line in raw_text.splitlines():
+        if " vs " in line:
+            a, b = line.split(" vs ", 1)
+            if a.strip() and b.strip():
+                pairs.append((a.strip(), b.strip()))
+    return tuple(pairs) if len(pairs) == 8 else None
+
+
+@st.cache_data(show_spinner="Antrenare model V4 și simulare Swiss...")
+def cached_v4_and_swiss(
+    matches_sig: tuple[str, float, int],
+    stats_sig: tuple[str, float, int],
+    map_pool_sig: tuple[str, float, int],
+    as_of_date: str,
+    active_stage: str,
+    teams_tuple: tuple[str, ...],
+    r1_pairs_tuple: tuple[tuple[str, str], ...] | None,
+    map_weight: float,
+    n_sims: int,
+    overqual_cap: float,
+    overqual_mult: float,
+):
+    matches_csv = matches_sig[0]
+    stats_csv = stats_sig[0]
+    map_pool_csv = map_pool_sig[0]
+
+    matches_df = load_matches_clean(matches_csv)
+    train_df = matches_df[matches_df["date_dt"] < pd.to_datetime(as_of_date)].copy().reset_index(drop=True)
+    pipe, coefs = fit_v4_model(train_df, stats_csv=stats_csv)
+
+    teams_df = build_singapore_teams_df(stats_csv, train_df, teams_list=list(teams_tuple))
+    map_pool = load_map_pool(map_pool_csv, teams_df)
+
+    r1_pairings = list(r1_pairs_tuple) if r1_pairs_tuple else None
+    sim_df, r1_df = simulate_swiss_16(
+        pipe=pipe,
+        teams_df=teams_df,
+        stats_csv=stats_csv,
+        as_of_date=as_of_date,
+        map_pool=map_pool,
+        map_weight=map_weight,
+        n_sims=n_sims,
+        overqual_cap=overqual_cap,
+        overqual_mult=overqual_mult,
+        stage=active_stage,
+        r1_pairings=r1_pairings,
+    )
+    picks = pick_10_slots(sim_df)
+    sg_logged = matches_df[matches_df["event_name"].astype(str).str.contains("Singapore", case=False, na=False)]
+    sg_logged_clean = sg_logged.drop(columns=["date_dt"], errors="ignore").reset_index(drop=True)
+
+    return {
+        "n_train": len(train_df),
+        "pipe": pipe,
+        "coefs": coefs,
+        "teams_df": teams_df,
+        "map_pool": map_pool,
+        "sim_df": sim_df,
+        "r1_df": r1_df,
+        "picks": picks,
+        "sg_logged": sg_logged_clean,
+    }
+
+
+@st.cache_data(show_spinner="Calculare scoruri și lineup-uri Fantasy...")
+def cached_fantasy_bundle(
+    fantasy_sig: tuple[str, float, int],
+    past_fantasy_sig: tuple[str, float, int],
+    sim_df: pd.DataFrame,
+    budget_val: int,
+    qual_w: float,
+    team_pull: float,
+    min_qual_filter: float,
+):
+    fantasy_csv = fantasy_sig[0]
+    past_csv = past_fantasy_sig[0]
+
+    learned_weights, n_past_rows = fit_fantasy_model_from_past(past_csv)
+    raw_players = load_fantasy_players(fantasy_csv)
+    if raw_players.empty:
+        return learned_weights, n_past_rows, pd.DataFrame(), {}
+
+    scored_players = score_fantasy_players(
+        raw_players,
+        sim_df,
+        learned_weights=learned_weights,
+        qual_bonus_weight=qual_w,
+        team_pull_strength=team_pull,
+    )
+    filtered_players = scored_players[scored_players["Team Qual %"] >= min_qual_filter].reset_index(drop=True)
+    lineups = optimize_fantasy_lineups(
+        filtered_players,
+        budget=int(budget_val),
+        team_size=5,
+        max_per_team=2,
+        pool_top_n=24,
+    )
+    return learned_weights, n_past_rows, filtered_players, lineups
+
+
 with st.sidebar:
     st.header("Configurare")
     matches_path = st.text_input("Fișier meciuri", "data/matches.csv")
@@ -30,7 +145,21 @@ with st.sidebar:
     map_pool_path = st.text_input("Fișier Map Pool", "data/map_pool_singapore.csv")
     fantasy_path = st.text_input("Fișier jucători Fantasy", "data/fantasy_players_singapore.csv")
     past_fantasy_path = st.text_input("Fișier istoric Fantasy", "data/fantasy_past_events.csv")
-    as_of_date = st.text_input("Data cutoff (include meciuri < data)", "2026-11-23")
+    as_of_date = st.text_input("Data cutoff (include meciuri < data)", "2026-11-28")
+
+    st.divider()
+    st.subheader("Etapă Turneu (Stage)")
+    active_stage = st.selectbox("Selectează etapa", ["Stage 1", "Stage 2"], index=1)
+    s2_teams_text = st.text_area(
+        "Echipe Stage 2 (16 echipe, una pe linie)",
+        value="\n".join(STAGE_2_SEEDS),
+        height=170,
+    )
+    s2_r1_text = st.text_area(
+        "Meciuri Runda 1 Stage 2 (opțional: Team A vs Team B)",
+        value="\n".join(f"{a} vs {b}" for a, b in SINGAPORE_S2_R1_PAIRS),
+        height=150,
+    )
 
     st.divider()
     st.subheader("Simulare Veto & Monte Carlo")
@@ -71,33 +200,45 @@ def update_map_pool_csv(
     mdf.to_csv(csv_path, index=False)
 
 
+parsed_s2 = [ln.strip() for ln in s2_teams_text.splitlines() if ln.strip()]
+selected_teams = parsed_s2 if active_stage == "Stage 2" and parsed_s2 else SINGAPORE_S1_SEEDS
+r1_pairs_tuple = (
+    tuple(SINGAPORE_S1_R1_PAIRS)
+    if active_stage == "Stage 1"
+    else _parse_r1_pairs(s2_r1_text)
+)
+
 try:
-    matches_df = load_matches_clean(matches_path)
-    train_df = matches_df[matches_df["date_dt"] < pd.to_datetime(as_of_date)].copy().reset_index(drop=True)
-    pipe, coefs = fit_v4_model(train_df, stats_csv=stats_path)
-    teams_df = build_singapore_teams_df(stats_path, train_df)
-    map_pool = load_map_pool(map_pool_path, teams_df)
+    bundle = cached_v4_and_swiss(
+        matches_sig=_file_sig(matches_path),
+        stats_sig=_file_sig(stats_path),
+        map_pool_sig=_file_sig(map_pool_path),
+        as_of_date=as_of_date,
+        active_stage=active_stage,
+        teams_tuple=tuple(selected_teams),
+        r1_pairs_tuple=r1_pairs_tuple,
+        map_weight=float(map_weight),
+        n_sims=int(n_sims),
+        overqual_cap=float(overqual_cap),
+        overqual_mult=float(overqual_mult),
+    )
 except Exception as exc:
     st.error(f"Eroare la încărcare / antrenare: {exc}")
     st.stop()
 
+pipe = bundle["pipe"]
+coefs = bundle["coefs"]
+teams_df = bundle["teams_df"]
+map_pool = bundle["map_pool"]
+sim_df = bundle["sim_df"]
+r1_df = bundle["r1_df"]
+picks = bundle["picks"]
+sg_logged = bundle["sg_logged"]
+
 st.caption(
-    f"Antrenat pe **{len(train_df)}** meciuri strict înainte de `{as_of_date}` | "
+    f"Etapă activă: **{active_stage}** | Antrenat pe **{bundle['n_train']}** meciuri strict înainte de `{as_of_date}` | "
     f"Pondere Map Veto: **{map_weight:.2f}**"
 )
-
-sim_df, r1_df = simulate_swiss_16(
-    pipe=pipe,
-    teams_df=teams_df,
-    stats_csv=stats_path,
-    as_of_date=as_of_date,
-    map_pool=map_pool,
-    map_weight=map_weight,
-    n_sims=n_sims,
-    overqual_cap=overqual_cap,
-    overqual_mult=overqual_mult,
-)
-picks = pick_10_slots(sim_df)
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "Round 1 & Veto H2H",
@@ -107,18 +248,19 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "HLTV Fantasy",
 ])
 
+team_names = teams_df["team"].tolist()
+
 with tab1:
-    st.subheader("Round 1 Opening Matchups (BO1 + Simulated Veto)")
+    st.subheader(f"{active_stage} Opening Matchups (BO1 + Simulated Veto)")
     st.dataframe(r1_df, use_container_width=True, hide_index=True)
 
     st.divider()
     st.subheader("Simulator H2H & Veto (pentru Round 2 / Round 3 / Stage 2)")
-    team_names = teams_df["team"].tolist()
     c1, c2, c3 = st.columns([2, 2, 1])
     with c1:
         ta = st.selectbox("Echipa A (Seed mai mare / Ban 1)", team_names, index=0, key="h2h_ta")
     with c2:
-        tb = st.selectbox("Echipa B", team_names, index=8, key="h2h_tb")
+        tb = st.selectbox("Echipa B", team_names, index=min(8, len(team_names) - 1), key="h2h_tb")
     with c3:
         fmt = st.selectbox("Format", ["BO1", "BO3"], index=0, key="h2h_fmt")
 
@@ -140,6 +282,7 @@ with tab1:
             as_of_date=as_of_date,
             map_pool=map_pool,
             map_weight=map_weight,
+            stage=active_stage,
         )
 
         m1, m2, m3 = st.columns(3)
@@ -216,9 +359,9 @@ with tab4:
 
     col_d, col_s, col_f = st.columns(3)
     with col_d:
-        m_date = st.date_input("Data meciului", value=dt.date(2026, 11, 23))
+        m_date = st.date_input("Data meciului", value=dt.date(2026, 11, 27))
     with col_s:
-        m_stage = st.selectbox("Etapa (Stage)", ["Stage 1", "Stage 2", "Stage 3", "Playoffs"], index=0)
+        m_stage = st.selectbox("Etapa (Stage)", ["Stage 1", "Stage 2", "Stage 3", "Playoffs"], index=1)
     with col_f:
         m_fmt = st.selectbox("Format jucat", ["BO1", "BO3", "BO5"], index=0, key="live_fmt")
 
@@ -226,7 +369,7 @@ with tab4:
     with col_a:
         in_ta = st.selectbox("Team A", team_names, index=0, key="live_ta")
     with col_b:
-        in_tb = st.selectbox("Team B", team_names, index=8, key="live_tb")
+        in_tb = st.selectbox("Team B", team_names, index=min(8, len(team_names) - 1), key="live_tb")
     with col_w:
         in_winner = st.radio("Câștigător serie", [in_ta, in_tb], horizontal=True)
 
@@ -274,44 +417,41 @@ with tab4:
 
     st.divider()
     st.subheader("Meciuri înregistrate deja din PGL Major Singapore 2026")
-    sg_logged = matches_df[matches_df["event_name"].astype(str).str.contains("Singapore", case=False, na=False)]
     if sg_logged.empty:
         st.caption("Încă nu există meciuri salvate din Singapore.")
     else:
-        st.dataframe(sg_logged.drop(columns=["date_dt"], errors="ignore"), use_container_width=True, hide_index=True)
+        st.dataframe(sg_logged, use_container_width=True, hide_index=True)
 
 with tab5:
     st.subheader("HLTV Fantasy Optimizer (Buget $1,000,000 | 5 Jucători | Max 2 / Echipă)")
-    learned_f_weights, n_past_rows = fit_fantasy_model_from_past(past_fantasy_path)
-    st.caption(f"Ponderi Fantasy calibrate și pe **{n_past_rows}** intrări istorice din `{past_fantasy_path}`.")
+
+    fc1, fc2, fc3, fc4 = st.columns(4)
+    with fc1:
+        budget_val = st.number_input("Buget maxim ($)", min_value=500000, max_value=1500000, value=1000000, step=5000)
+    with fc2:
+        qual_w = st.slider("Bonus Qual % / 3-1 & 3-2", 0.0, 1.50, 0.70, 0.05)
+    with fc3:
+        team_pull = st.slider("Temperare rating după Qual %", 0.0, 1.0, 0.55, 0.05)
+    with fc4:
+        min_qual_filter = st.slider("Filtru minim Team Qual %", 0.0, 75.0, 0.0, 5.0)
 
     try:
-        raw_players = load_fantasy_players(fantasy_path)
-    except Exception as exc:
-        st.warning(f"Nu am putut încărca `{fantasy_path}`: {exc}")
-        raw_players = pd.DataFrame()
-
-    if not raw_players.empty:
-        fc1, fc2, fc3, fc4 = st.columns(4)
-        with fc1:
-            budget_val = st.number_input("Buget maxim ($)", min_value=500000, max_value=1500000, value=1000000, step=5000)
-        with fc2:
-            qual_w = st.slider("Bonus Qual % / 3-1 & 3-2", 0.0, 1.50, 0.70, 0.05)
-        with fc3:
-            team_pull = st.slider("Temperare rating după Qual %", 0.0, 1.0, 0.55, 0.05)
-        with fc4:
-            min_qual_filter = st.slider("Filtru minim Team Qual %", 0.0, 75.0, 0.0, 5.0)
-
-        scored_players = score_fantasy_players(
-            raw_players,
-            sim_df,
-            learned_weights=learned_f_weights,
-            qual_bonus_weight=qual_w,
-            team_pull_strength=team_pull,
+        learned_f_weights, n_past_rows, filtered_players, lineups = cached_fantasy_bundle(
+            fantasy_sig=_file_sig(fantasy_path),
+            past_fantasy_sig=_file_sig(past_fantasy_path),
+            sim_df=sim_df,
+            budget_val=int(budget_val),
+            qual_w=float(qual_w),
+            team_pull=float(team_pull),
+            min_qual_filter=float(min_qual_filter),
         )
-        filtered_players = scored_players[scored_players["Team Qual %"] >= min_qual_filter].reset_index(drop=True)
-        lineups = optimize_fantasy_lineups(filtered_players, budget=int(budget_val), team_size=5, max_per_team=2)
+    except Exception as exc:
+        st.warning(f"Nu am putut încărca datele Fantasy: {exc}")
+        learned_f_weights, n_past_rows, filtered_players, lineups = {}, 0, pd.DataFrame(), {}
 
+    st.caption(f"Ponderi Fantasy calibrate și pe **{n_past_rows}** intrări istorice din `{past_fantasy_path}`.")
+
+    if not filtered_players.empty:
         st.markdown("### Lineup-uri recomandate (5 jucători, max 2 / echipă)")
         l_tabs = st.tabs(list(lineups.keys()))
         for l_tab, (l_name, l_df) in zip(l_tabs, lineups.items()):

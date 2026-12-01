@@ -14,6 +14,35 @@ SINGAPORE_S1_SEEDS = [
     "BC.Game", "Imperial", "FlyQuest", "Chinggis Warriors",
 ]
 
+SINGAPORE_S1_R1_PAIRS: list[tuple[str, str]] = [
+    ("Eternal Fire", "FlyQuest"),
+    ("FaZe", "Wildcard"),
+    ("PARIVISION", "DENDELE"),
+    ("Liquid", "BC.Game"),
+    ("100 Thieves", "Chinggis Warriors"),
+    ("Ninjas in Pyjamas", "M80"),
+    ("9z", "Lynn Vision"),
+    ("HEROIC", "Imperial"),
+]
+
+STAGE_2_SEEDS = [
+    "Natus Vincere", "The MongolZ", "Nemiga", "FUT",
+    "G2", "PARIVISION", "Liquid", "1win",
+    "100 Thieves", "Astralis", "MIBR", "Ninjas in Pyjamas",
+    "Eternal Fire", "Imperial", "FlyQuest", "Lynn Vision",
+]
+
+SINGAPORE_S2_R1_PAIRS: list[tuple[str, str]] = [
+    ("FUT", "FlyQuest"),
+    ("Nemiga", "Ninjas in Pyjamas"),
+    ("G2", "Liquid"),
+    ("1win", "Eternal Fire"),
+    ("Natus Vincere", "PARIVISION"),
+    ("Astralis", "Imperial"),
+    ("The MongolZ", "Lynn Vision"),
+    ("MIBR", "100 Thieves"),
+]
+
 ACTIVE_MAPS = ["Anubis", "Cache", "Nuke", "Dust2", "Ancient", "Inferno", "Mirage"]
 
 
@@ -161,12 +190,13 @@ def predict_base_prob(
     match_format: str,
     stats_csv: str,
     as_of_date: str,
+    stage: str = "Stage 1",
 ) -> float:
     one = pd.DataFrame([{
         "date": as_of_date,
         "event_name": "PGL Major Singapore 2026",
         "event_tier": "Major",
-        "stage": "Stage 1",
+        "stage": stage,
         "format": match_format,
         "team_a": team_a,
         "team_b": team_b,
@@ -192,9 +222,12 @@ def predict_match_with_veto(
     as_of_date: str,
     map_pool: dict[str, dict[str, dict]],
     map_weight: float = 0.35,
+    stage: str = "Stage 1",
 ) -> dict:
     fmt = match_format.strip().upper()
-    p_base = predict_base_prob(pipe, team_a, team_b, rank_a, rank_b, wr3_a, wr3_b, fmt, stats_csv, as_of_date)
+    p_base = predict_base_prob(
+        pipe, team_a, team_b, rank_a, rank_b, wr3_a, wr3_b, fmt, stats_csv, as_of_date, stage=stage
+    )
     veto = simulate_veto(team_a, team_b, fmt, map_pool)
     played = veto["played_maps"]
 
@@ -233,16 +266,26 @@ def predict_match_with_veto(
     }
 
 
-def build_singapore_teams_df(stats_csv: str, matches_df: pd.DataFrame) -> pd.DataFrame:
-    stats_df = pd.read_csv(stats_csv)
+def build_singapore_teams_df(
+    stats_csv: str,
+    matches_df: pd.DataFrame,
+    teams_list: list[str] | None = None,
+) -> pd.DataFrame:
+    stats_df = pd.read_csv(stats_csv) if stats_csv and os.path.exists(stats_csv) else pd.DataFrame()
+    seeds = teams_list if teams_list else SINGAPORE_S1_SEEDS
     rows = []
-    for idx, t in enumerate(SINGAPORE_S1_SEEDS, start=1):
-        sub = stats_df[stats_df["team"].astype(str).str.strip().str.lower() == t.lower()]
+    for idx, t in enumerate(seeds, start=1):
+        t_clean = str(t).strip()
+        sub = (
+            stats_df[stats_df["team"].astype(str).str.strip().str.lower() == t_clean.lower()]
+            if not stats_df.empty and "team" in stats_df.columns
+            else pd.DataFrame()
+        )
         if not sub.empty:
             r0 = sub.iloc[-1]
             rows.append({
                 "seed": idx,
-                "team": t,
+                "team": t_clean,
                 "vrs_rank": int(r0["vrs_rank"]),
                 "vrs_points": int(r0["vrs_points"]),
                 "maps_played": int(r0["maps_played"]),
@@ -253,13 +296,21 @@ def build_singapore_teams_df(stats_csv: str, matches_df: pd.DataFrame) -> pd.Dat
                 "team_rating": float(r0["team_rating"]),
             })
         else:
-            m_sub = matches_df[(matches_df["team_a"] == t) | (matches_df["team_b"] == t)]
-            last_m = m_sub.iloc[-1]
-            rk = int(last_m["rank_a"] if last_m["team_a"] == t else last_m["rank_b"])
-            wr = float(last_m["winrate_3m_a"] if last_m["team_a"] == t else last_m["winrate_3m_b"])
+            m_sub = matches_df[
+                (matches_df["team_a"].astype(str).str.strip().str.lower() == t_clean.lower())
+                | (matches_df["team_b"].astype(str).str.strip().str.lower() == t_clean.lower())
+            ]
+            if not m_sub.empty:
+                last_m = m_sub.iloc[-1]
+                is_a = str(last_m["team_a"]).strip().lower() == t_clean.lower()
+                rk = int(last_m["rank_a"] if is_a else last_m["rank_b"])
+                wr = float(last_m["winrate_3m_a"] if is_a else last_m["winrate_3m_b"])
+            else:
+                rk = 25 + idx
+                wr = 0.50
             rows.append({
                 "seed": idx,
-                "team": t,
+                "team": t_clean,
                 "vrs_rank": rk,
                 "vrs_points": 1300,
                 "maps_played": 20,
@@ -270,6 +321,30 @@ def build_singapore_teams_df(stats_csv: str, matches_df: pd.DataFrame) -> pd.Dat
                 "team_rating": 1.00,
             })
     return pd.DataFrame(rows)
+
+
+def _resolve_r1_index_pairs(
+    teams: list[str],
+    r1_pairings: list[tuple[str, str]] | None = None,
+) -> list[tuple[int, int]]:
+    n = len(teams)
+    half = n // 2
+    name_to_idx = {t.strip().lower(): i for i, t in enumerate(teams)}
+    pairs: list[tuple[int, int]] = []
+    used: set[int] = set()
+
+    if r1_pairings:
+        for ta, tb in r1_pairings:
+            ia = name_to_idx.get(str(ta).strip().lower())
+            ib = name_to_idx.get(str(tb).strip().lower())
+            if ia is not None and ib is not None and ia != ib and ia not in used and ib not in used:
+                pairs.append((ia, ib))
+                used.update({ia, ib})
+
+    if not pairs:
+        for i in range(half):
+            pairs.append((i, i + half))
+    return pairs
 
 
 def simulate_swiss_16(
@@ -283,6 +358,8 @@ def simulate_swiss_16(
     seed: int = 42,
     overqual_cap: float = 85.0,
     overqual_mult: float = 1.2,
+    stage: str = "Stage 1",
+    r1_pairings: list[tuple[str, str]] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     n = len(teams_df)
     teams = teams_df["team"].tolist()
@@ -291,8 +368,6 @@ def simulate_swiss_16(
 
     p_bo1 = np.zeros((n, n))
     p_bo3 = np.zeros((n, n))
-    r1_rows = []
-    half = n // 2
 
     for i in range(n):
         for j in range(n):
@@ -300,30 +375,36 @@ def simulate_swiss_16(
                 continue
             res1 = predict_match_with_veto(
                 pipe, teams[i], teams[j], ranks[i], ranks[j], wrs[i], wrs[j],
-                "BO1", stats_csv, as_of_date, map_pool, map_weight
+                "BO1", stats_csv, as_of_date, map_pool, map_weight, stage=stage
             )
             res3 = predict_match_with_veto(
                 pipe, teams[i], teams[j], ranks[i], ranks[j], wrs[i], wrs[j],
-                "BO3", stats_csv, as_of_date, map_pool, map_weight
+                "BO3", stats_csv, as_of_date, map_pool, map_weight, stage=stage
             )
             p_bo1[i, j] = res1["p_series"]
             p_bo3[i, j] = res3["p_series"]
 
-            if j == i + half and i < half:
-                pa = round(res1["p_series"] * 100.0, 1)
-                pb_base = round(res1["p_base"] * 100.0, 1)
-                dec_map = res1["played_maps"][0]
-                wa_m = round(map_pool[teams[i]][dec_map]["eff_wr"] * 100.0, 1)
-                wb_m = round(map_pool[teams[j]][dec_map]["eff_wr"] * 100.0, 1)
-                r1_rows.append({
-                    "Match": f"#{i+1} {teams[i]} vs #{j+1} {teams[j]}",
-                    "Veto Decider": dec_map,
-                    "Map WR (A vs B)": f"{wa_m}% vs {wb_m}%",
-                    "V4 Base %": f"{pb_base}%",
-                    "Final P(A) %": pa,
-                    "Final P(B) %": round(100.0 - pa, 1),
-                    "Favorite": teams[i] if pa >= 50.0 else teams[j],
-                })
+    r1_pairs = _resolve_r1_index_pairs(teams, r1_pairings=r1_pairings)
+    r1_rows = []
+    for t1, t2 in r1_pairs:
+        res1_pair = predict_match_with_veto(
+            pipe, teams[t1], teams[t2], ranks[t1], ranks[t2], wrs[t1], wrs[t2],
+            "BO1", stats_csv, as_of_date, map_pool, map_weight, stage=stage
+        )
+        pa = round(res1_pair["p_series"] * 100.0, 1)
+        pb_base = round(res1_pair["p_base"] * 100.0, 1)
+        dec_map = res1_pair["played_maps"][0]
+        wa_m = round(map_pool[teams[t1]][dec_map]["eff_wr"] * 100.0, 1)
+        wb_m = round(map_pool[teams[t2]][dec_map]["eff_wr"] * 100.0, 1)
+        r1_rows.append({
+            "Match": f"#{t1+1} {teams[t1]} vs #{t2+1} {teams[t2]}",
+            "Veto Decider": dec_map,
+            "Map WR (A vs B)": f"{wa_m}% vs {wb_m}%",
+            "V4 Base %": f"{pb_base}%",
+            "Final P(A) %": pa,
+            "Final P(B) %": round(100.0 - pa, 1),
+            "Favorite": teams[t1] if pa >= 50.0 else teams[t2],
+        })
 
     c_3_0 = np.zeros(n)
     c_qual = np.zeros(n)
@@ -337,8 +418,7 @@ def simulate_swiss_16(
         opponents: list[list[int]] = [[] for _ in range(n)]
         played: set[tuple[int, int]] = set()
 
-        for i in range(half):
-            t1, t2 = i, i + half
+        for t1, t2 in r1_pairs:
             played.update({(t1, t2), (t2, t1)})
             opponents[t1].append(t2)
             opponents[t2].append(t1)
