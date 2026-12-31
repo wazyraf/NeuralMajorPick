@@ -442,7 +442,7 @@ date,event_name,event_tier,stage,format,team_a,team_b,rank_a,rank_b,winrate_3m_a
 2026-11-14,BLAST Rivals 2026 Season 2,S-Tier LAN,Playoffs,BO3,MOUZ,Spirit,1,4,0.6933,0.6452,0
 2026-11-14,BLAST Rivals 2026 Season 2,S-Tier LAN,Playoffs,BO3,FURIA,Falcons,2,6,0.5714,0.566,1
 2026-11-15,BLAST Rivals 2026 Season 2,S-Tier LAN,Playoffs,BO5,Spirit,FURIA,4,2,0.6452,0.5714,0
-2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,HEROIC,Imperial,18,35,0.651,0.683,1
+2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,HEROIC,Imperial,18,35,0.651,0.683,0
 2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,9z,Lynn Vision,24,56,0.3,0.659,0
 2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,Ninjas in Pyjamas,M80,15,25,0.584,0.5,1
 2026-11-24,PGL Major Singapore 2026,Major,Stage 1,BO1,100 Thieves,Chinggis Warriors,23,55,0.687,0.579,1
@@ -474,3 +474,78 @@ date,event_name,event_tier,stage,format,team_a,team_b,rank_a,rank_b,winrate_3m_a
 2026-11-26,PGL Major Singapore 2026,Major,Stage 1,BO3,Wildcard,Chinggis Warriors,38,55,0.56,0.579,1
 2026-11-27,PGL Major Singapore 2026,Major,Stage 1,BO3,Lynn Vision,HEROIC,56,18,0.659,0.651,1
 2026-11-27,PGL Major Singapore 2026,Major,Stage 1,BO3,Imperial,Wildcard,35,38,0.683,0.56,1
+2026-11-27,PGL Major Singapore 2026,Major,Stage 1,BO3,100 Thieves,M80,23,25,0.687,0.5,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,FUT,FlyQuest,11,61,0.5,0.845,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,The MongolZ,Lynn Vision,10,47,0.558,0.659,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,Astralis,Imperial,19,51,0.571,0.683,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,Nemiga,Ninjas in Pyjamas,9,22,0.694,0.584,0
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,G2,Liquid,12,17,0.452,0.547,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,1win,Eternal Fire,14,21,0.593,0.623,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,Natus Vincere,PARIVISION,8,13,0.534,0.446,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,MIBR,100 Thieves,16,33,0.554,0.687,0
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,G2,Ninjas in Pyjamas,12,22,0.452,0.584,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,Nemiga,Lynn Vision,9,47,0.694,0.659,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,1win,The MongolZ,14,10,0.593,0.558,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,Liquid,Eternal Fire,17,21,0.547,0.623,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,FUT,100 Thieves,11,33,0.5,0.687,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,MIBR,Imperial,16,51,0.554,0.683,1
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,Natus Vincere,Astralis,8,19,0.534,0.571,0
+2026-11-28,PGL Major Singapore 2026,Major,Stage 2,BO1,FlyQuest,PARIVISION,61,13,0.845,0.446,1
+2026-11-29,PGL Major Singapore 2026,Major,Stage 2,BO1,100 Thieves,Nemiga,33,9,0.687,0.694,0
+2026-11-29,PGL Major Singapore 2026,Major,Stage 2,BO1,Ninjas in Pyjamas,MIBR,22,16,0.584,0.554,1
+2026-11-29,PGL Major Singapore 2026,Major,Stage 2,BO1,Natus Vincere,Liquid,8,17,0.534,0.547,1
+2026-11-29,PGL Major Singapore 2026,Major,Stage 2,BO1,The MongolZ,FlyQuest,10,61,0.558,0.845,1
+2026-11-29,PGL Major Singapore 2026,Major,Stage 2,BO3,G2,1win,12,14,0.452,0.593,1
+2026-11-29,PGL Major Singapore 2026,Major,Stage 2,BO3,Eternal Fire,Lynn Vision,21,47,0.623,0.659,1
+2026-11-29,PGL Major Singapore 2026,Major,Stage 2,BO3,Imperial,PARIVISION,51,13,0.683,0.446,0
+2026-11-29,PGL Major Singapore 2026,Major,Stage 2,BO3,FUT,Astralis,11,19,0.5,0.571,1
+2026-11-30,PGL Major Singapore 2026,Major,Stage 2,BO3,1win,Nemiga,14,9,0.593,0.694,1
+2026-11-30,PGL Major Singapore 2026,Major,Stage 2,BO3,Liquid,MIBR,17,16,0.547,0.554,0
+2026-11-30,PGL Major Singapore 2026,Major,Stage 2,BO3,FlyQuest,Eternal Fire,61,21,0.845,0.623,1
+2026-11-30,PGL Major Singapore 2026,Major,Stage 2,BO3,Astralis,The MongolZ,19,10,0.571,0.558,1
+2026-11-30,PGL Major Singapore 2026,Major,Stage 2,BO3,100 Thieves,PARIVISION,33,13,0.687,0.446,1
+2026-11-30,PGL Major Singapore 2026,Major,Stage 2,BO3,Ninjas in Pyjamas,Natus Vincere,22,8,0.584,0.534,1
+2026-11-30,PGL Major Singapore 2026,Major,Stage 2,BO3,Nemiga,MIBR,14,17,0.694,0.554,1
+2026-12-01,PGL Major Singapore 2026,Major,Stage 2,BO3,100 Thieves,FlyQuest,24,28,0.687,0.845,1
+2026-12-01,PGL Major Singapore 2026,Major,Stage 2,BO3,The MongolZ,Natus Vincere,9,8,0.558,0.534,0
+2026-12-02,PGL Major Singapore 2026,Major,Stage 3,BO3,Nemiga,BETBOOM,10,7,0.694,0.533,1
+2026-12-02,PGL Major Singapore 2026,Major,Stage 3,BO3,100 Thieves,Falcons,24,5,0.687,0.527,0
+2026-12-02,PGL Major Singapore 2026,Major,Stage 3,BO3,MOUZ,FUT,2,11,0.689,0.5,0
+2026-12-02,PGL Major Singapore 2026,Major,Stage 3,BO3,Astralis,Spirit,21,3,0.571,0.589,0
+2026-12-02,PGL Major Singapore 2026,Major,Stage 3,BO3,Natus Vincere,Legacy,8,14,0.534,0.474,1
+2026-12-02,PGL Major Singapore 2026,Major,Stage 3,BO3,G2,Vitality,12,4,0.452,0.652,1
+2026-12-02,PGL Major Singapore 2026,Major,Stage 3,BO3,1win,Aurora,15,6,0.593,0.567,1
+2026-12-02,PGL Major Singapore 2026,Major,Stage 3,BO3,Ninjas in Pyjamas,FURIA,18,1,0.584,0.606,0
+2026-12-03,PGL Major Singapore 2026,Major,Stage 3,BO3,Spirit,Nemiga,3,10,0.589,0.694,1
+2026-12-03,PGL Major Singapore 2026,Major,Stage 3,BO3,MOUZ,100 Thieves,2,24,0.689,0.687,1
+2026-12-03,PGL Major Singapore 2026,Major,Stage 3,BO3,G2,FUT,12,11,0.452,0.5,0
+2026-12-03,PGL Major Singapore 2026,Major,Stage 3,BO3,BETBOOM,Legacy,7,14,0.533,0.474,0
+2026-12-03,PGL Major Singapore 2026,Major,Stage 3,BO3,1win,Falcons,15,5,0.593,0.527,1
+2026-12-03,PGL Major Singapore 2026,Major,Stage 3,BO3,Astralis,Vitality,21,4,0.571,0.652,0
+2026-12-03,PGL Major Singapore 2026,Major,Stage 3,BO3,Natus Vincere,FURIA,8,1,0.534,0.606,0
+2026-12-03,PGL Major Singapore 2026,Major,Stage 3,BO3,Ninjas in Pyjamas,Aurora,18,6,0.584,0.567,1
+2026-12-04,PGL Major Singapore 2026,Major,Stage 3,BO3,MOUZ,Nemiga,2,10,0.689,0.694,1
+2026-12-04,PGL Major Singapore 2026,Major,Stage 3,BO3,G2,Legacy,12,14,0.452,0.474,1
+2026-12-04,PGL Major Singapore 2026,Major,Stage 3,BO3,Natus Vincere,Vitality,8,4,0.534,0.652,0
+2026-12-04,PGL Major Singapore 2026,Major,Stage 3,BO3,Ninjas in Pyjamas,Falcons,18,5,0.584,0.527,1
+2026-12-04,PGL Major Singapore 2026,Major,Stage 3,BO3,Astralis,BETBOOM,21,7,0.571,0.533,0
+2026-12-04,PGL Major Singapore 2026,Major,Stage 3,BO3,Spirit,FUT,3,11,0.589,0.5,0
+2026-12-04,PGL Major Singapore 2026,Major,Stage 3,BO3,100 Thieves,Aurora,24,6,0.687,0.567,0
+2026-12-04,PGL Major Singapore 2026,Major,Stage 3,BO3,FURIA,1win,1,15,0.606,0.593,1
+2026-12-05,PGL Major Singapore 2026,Major,Stage 3,BO3,Ninjas in Pyjamas,Vitality,18,4,0.584,0.652,0
+2026-12-05,PGL Major Singapore 2026,Major,Stage 3,BO3,Nemiga,Legacy,10,14,0.694,0.474,0
+2026-12-05,PGL Major Singapore 2026,Major,Stage 3,BO3,MOUZ,1win,2,15,0.689,0.593,0
+2026-12-05,PGL Major Singapore 2026,Major,Stage 3,BO3,Natus Vincere,BETBOOM,8,7,0.534,0.533,1
+2026-12-05,PGL Major Singapore 2026,Major,Stage 3,BO3,Falcons,Aurora,5,6,0.527,0.567,0
+2026-12-05,PGL Major Singapore 2026,Major,Stage 3,BO3,G2,Spirit,12,3,0.452,0.589,1
+2026-12-06,PGL Major Singapore 2026,Major,Stage 3,BO3,Ninjas in Pyjamas,Legacy,18,14,0.584,0.474,1
+2026-12-06,PGL Major Singapore 2026,Major,Stage 3,BO3,Natus Vincere,Aurora,8,6,0.534,0.567,1
+2026-12-06,PGL Major Singapore 2026,Major,Stage 3,BO3,MOUZ,Spirit,2,3,0.689,0.589,0
+2026-12-10,PGL Major Singapore 2026,Major,Playoffs,BO3,Ninjas in Pyjamas,G2,17,12,0.584,0.452,0
+2026-12-10,PGL Major Singapore 2026,Major,Playoffs,BO3,Natus Vincere,FUT,8,9,0.534,0.5,1
+2026-12-11,PGL Major Singapore 2026,Major,Playoffs,BO3,Vitality,1win,4,13,0.652,0.593,0
+2026-12-11,PGL Major Singapore 2026,Major,Playoffs,BO3,Spirit,FURIA,3,1,0.589,0.606,0
+2026-12-12,PGL Major Singapore 2026,Major,Playoffs,BO3,Natus Vincere,G2,8,12,0.534,0.452,1
+2026-12-12,PGL Major Singapore 2026,Major,Playoffs,BO3,FURIA,1win,1,13,0.606,0.593,1
+2026-12-13,PGL Major Singapore 2026,Major,Playoffs,BO3,G2,1win,12,13,0.452,0.593,1
+2026-12-13,PGL Major Singapore 2026,Major,Playoffs,BO5,Natus Vincere,FURIA,8,1,0.534,0.606,0

@@ -1,16 +1,26 @@
+from __future__ import annotations
+
+import glob
 import os
+from typing import Iterable
+
 import numpy as np
 import pandas as pd
 
 FEATURE_COLS_V4 = [
     "diff_vrs_points_norm",
-    "diff_wr_3m",
     "diff_shrunk_map_wr",
     "diff_shrunk_top20_wr",
     "diff_round_winrate",
     "diff_team_rating",
-    "is_bo1",
-    "is_major",
+    "diff_vrs_x_bo1",
+    "diff_shrunk_wr_x_bo1",
+]
+
+SPARSE_VRS_FEATURE_COLS = [
+    "diff_shrunk_top20_wr",
+    "diff_round_winrate",
+    "diff_team_rating",
 ]
 
 
@@ -22,18 +32,51 @@ def _shrink_rate(rate: float, n_maps: float, prior: float = 0.50, k: float = 15.
     return float((n * rate + k * prior) / (n + k))
 
 
-def load_vrs_stats_map(stats_csv: str | None, before_date: pd.Timestamp) -> dict[str, dict]:
-    if not stats_csv or not os.path.exists(stats_csv):
+def _resolve_stats_paths(stats_csv: str | Iterable[str] | None) -> list[str]:
+    if not stats_csv:
+        return []
+    if isinstance(stats_csv, str):
+        if os.path.isdir(stats_csv):
+            return sorted(glob.glob(os.path.join(stats_csv, "vrs_team_stats_*.csv")))
+        parts = [p.strip() for p in stats_csv.split(",") if p.strip()]
+        return [p for p in parts if os.path.exists(p)]
+    return [str(p) for p in stats_csv if p and os.path.exists(str(p))]
+
+
+def load_vrs_stats_map(
+    stats_csv: str | Iterable[str] | None,
+    before_date: pd.Timestamp,
+    max_age_days: int | None = 90,
+) -> dict[str, dict]:
+    """
+    Încarcă cel mai recent snapshot VRS strict anterior datei `before_date` (`snapshot_date < before_date`).
+    Acceptă un singur CSV, o listă de CSV-uri sau un director (îmbină toate `vrs_team_stats_*.csv`).
+    Aplică o limită de vechime (`max_age_days`) pentru a preveni folosirea unor snapshot-uri expirate.
+    """
+    paths = _resolve_stats_paths(stats_csv)
+    if not paths:
         return {}
 
-    df = pd.read_csv(stats_csv)
-    if df.empty or "team" not in df.columns:
+    frames = []
+    for p in paths:
+        try:
+            d = pd.read_csv(p)
+            if not d.empty and "team" in d.columns:
+                frames.append(d)
+        except Exception:
+            continue
+    if not frames:
         return {}
 
+    df = pd.concat(frames, ignore_index=True)
     df["team_key"] = df["team"].astype(str).str.strip().str.lower()
     if "snapshot_date" in df.columns:
         df["snap_dt"] = pd.to_datetime(df["snapshot_date"], errors="coerce")
-        df = df[df["snap_dt"].notna() & (df["snap_dt"] < before_date)].copy()
+        mask = df["snap_dt"].notna() & (df["snap_dt"] < before_date)
+        if max_age_days is not None and before_date != pd.Timestamp.max:
+            min_dt = before_date - pd.Timedelta(days=int(max_age_days))
+            mask = mask & (df["snap_dt"] >= min_dt)
+        df = df[mask].copy()
         df = df.sort_values("snap_dt", ascending=True)
 
     out: dict[str, dict] = {}
@@ -66,27 +109,28 @@ def load_vrs_stats_map(stats_csv: str | None, before_date: pd.Timestamp) -> dict
 
 def build_features_v4(
     df: pd.DataFrame,
-    stats_csv: str | None = "data/vrs_team_stats_cologne.csv",
+    stats_csv: str | Iterable[str] | None = "data/vrs_team_stats_cologne.csv",
     fixed_as_of: str | None = None,
+    max_age_days: int | None = 90,
 ) -> pd.DataFrame:
     rows = []
     has_date = "date" in df.columns
     dates = pd.to_datetime(df["date"], errors="coerce") if has_date else pd.Series([pd.NaT] * len(df))
     cache: dict[str, dict[str, dict]] = {}
 
-    for idx, r in df.iterrows():
+    for pos, (_, r) in enumerate(df.iterrows()):
         if fixed_as_of:
             cutoff_ts = pd.to_datetime(fixed_as_of)
             c_key = str(cutoff_ts.date())
-        elif pd.notna(dates.iloc[idx]):
-            cutoff_ts = dates.iloc[idx]
+        elif pd.notna(dates.iloc[pos]):
+            cutoff_ts = dates.iloc[pos]
             c_key = str(cutoff_ts.date())
         else:
             cutoff_ts = pd.Timestamp.max
             c_key = "MAX"
 
         if c_key not in cache:
-            cache[c_key] = load_vrs_stats_map(stats_csv, cutoff_ts)
+            cache[c_key] = load_vrs_stats_map(stats_csv, cutoff_ts, max_age_days=max_age_days)
         s_map = cache[c_key]
 
         ta = str(r.get("team_a", "")).strip().lower()
@@ -106,12 +150,13 @@ def build_features_v4(
 
         wr3_a = float(r.get("winrate_3m_a", 0.5))
         wr3_b = float(r.get("winrate_3m_b", 0.5))
+        diff_wr3 = float(wr3_a - wr3_b)
 
         s_map_a = _shrink_rate(sa.get("map_winrate", wr3_a), sa.get("maps_played", 20.0), prior=0.50, k=15.0)
         s_map_b = _shrink_rate(sb.get("map_winrate", wr3_b), sb.get("maps_played", 20.0), prior=0.50, k=15.0)
 
-        s_t20_a = _shrink_rate(sa.get("top20_winrate", s_map_a), sa.get("top20_maps", 0.0), prior=0.45, k=8.0)
-        s_t20_b = _shrink_rate(sb.get("top20_winrate", s_map_b), sb.get("top20_maps", 0.0), prior=0.45, k=8.0)
+        s_t20_a = _shrink_rate(sa.get("top20_winrate", s_map_a), sa.get("top20_maps", 0.0), prior=0.45, k=10.0)
+        s_t20_b = _shrink_rate(sb.get("top20_winrate", s_map_b), sb.get("top20_maps", 0.0), prior=0.45, k=10.0)
 
         rwr_a = float(sa.get("round_winrate")) if pd.notna(sa.get("round_winrate")) else 0.50
         rwr_b = float(sb.get("round_winrate")) if pd.notna(sb.get("round_winrate")) else 0.50
@@ -120,17 +165,17 @@ def build_features_v4(
         rat_b = float(sb.get("team_rating")) if pd.notna(sb.get("team_rating")) else 1.00
 
         fmt = str(r.get("format", "BO3")).strip().upper()
-        tier = str(r.get("event_tier", "")).strip().lower()
+        is_bo1 = 1.0 if fmt == "BO1" else 0.0
 
+        diff_shrunk_wr = float(s_map_a - s_map_b)
         rows.append({
             "diff_vrs_points_norm": diff_vrs_pts,
-            "diff_wr_3m": float(wr3_a - wr3_b),
-            "diff_shrunk_map_wr": float(s_map_a - s_map_b),
+            "diff_shrunk_map_wr": diff_shrunk_wr,
             "diff_shrunk_top20_wr": float(s_t20_a - s_t20_b),
             "diff_round_winrate": float(rwr_a - rwr_b),
             "diff_team_rating": float(rat_a - rat_b),
-            "is_bo1": 1.0 if fmt == "BO1" else 0.0,
-            "is_major": 1.0 if tier == "major" else 0.0,
+            "diff_vrs_x_bo1": float(diff_vrs_pts * is_bo1),
+            "diff_shrunk_wr_x_bo1": float(diff_shrunk_wr * is_bo1),
         })
 
     return pd.DataFrame(rows, index=df.index)[FEATURE_COLS_V4]
@@ -138,14 +183,6 @@ def build_features_v4(
 
 def swap_features_v4(X: pd.DataFrame) -> pd.DataFrame:
     sw = X.copy()
-    diff_cols = [
-        "diff_vrs_points_norm",
-        "diff_wr_3m",
-        "diff_shrunk_map_wr",
-        "diff_shrunk_top20_wr",
-        "diff_round_winrate",
-        "diff_team_rating",
-    ]
-    for c in diff_cols:
+    for c in FEATURE_COLS_V4:
         sw[c] = -sw[c]
     return sw[FEATURE_COLS_V4]

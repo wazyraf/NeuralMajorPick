@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from itertools import combinations
 import os
 import numpy as np
@@ -18,6 +20,15 @@ PAST_FEATURE_COLS = [
 ]
 
 
+def _estimate_event_maps(event_name: str) -> float:
+    ev = str(event_name).lower()
+    if "playoff" in ev:
+        return 4.5
+    if "rival" in ev:
+        return 5.5
+    return 7.5
+
+
 def load_fantasy_players(csv_path: str) -> pd.DataFrame:
     df = pd.read_csv(csv_path)
     num_cols = [
@@ -32,18 +43,21 @@ def load_fantasy_players(csv_path: str) -> pd.DataFrame:
 
 def fit_fantasy_model_from_past(past_csv: str) -> tuple[dict[str, float], int]:
     """
-    Învață ponderi pe statisticile jucătorilor din istoricul Fantasy (`actual_points`).
-    Ignoră automat rândurile fără rating valid (`rating > 0`).
+    Învață ponderi calibrate pe `actual_points` per hartă din istoricul Fantasy.
+    Ține cont de formatul turneului (Playoffs ~4.5 hărți vs Swiss ~7.5 hărți)
+    și de distribuția reală (inclusiv scoruri negative) a punctelor HLTV Fantasy.
     """
     default_weights = {
         "rating": 14.0,
-        "multikill_pct": 0.65,
-        "entry_pct": 0.35,
-        "support_pct": -0.25,
-        "clutch_pct": 1.20,
-        "awp": 3.50,
-        "dpr": -18.0,
-        "price_k": 0.15,
+        "multikill_pct": 0.45,
+        "entry_pct": 0.25,
+        "support_pct": -0.20,
+        "clutch_pct": 0.90,
+        "awp": 2.50,
+        "dpr": -14.0,
+        "price_k": 0.08,
+        "intercept_per_map": 1.20,
+        "mean_actual_per_map": 2.50,
     }
     if not past_csv or not os.path.exists(past_csv):
         return default_weights, 0
@@ -62,10 +76,15 @@ def fit_fantasy_model_from_past(past_csv: str) -> tuple[dict[str, float], int]:
     if len(valid) < 8:
         return default_weights, len(valid)
 
-    valid["pts_per_map"] = valid["actual_points"] / 7.0
+    ev_maps = (
+        valid["event_name"].map(_estimate_event_maps).astype(float)
+        if "event_name" in valid.columns
+        else pd.Series(7.0, index=valid.index)
+    )
+    valid["pts_per_map"] = valid["actual_points"] / np.maximum(ev_maps, 3.0)
     valid["price_k"] = valid["price"] / 1000.0
 
-    X_raw = valid[["rating", "multikill_pct", "entry_pct", "support_pct", "clutch_pct", "awp", "dpr", "price_k"]].copy()
+    X_raw = valid[PAST_FEATURE_COLS].copy()
     for c in X_raw.columns:
         col_med = float(X_raw[c].median()) if X_raw[c].notna().any() else 0.0
         X_raw[c] = X_raw[c].fillna(col_med)
@@ -74,7 +93,7 @@ def fit_fantasy_model_from_past(past_csv: str) -> tuple[dict[str, float], int]:
     X_sc = scaler.fit_transform(X_raw.values)
     y = valid["pts_per_map"].to_numpy()
 
-    ridge = Ridge(alpha=25.0)
+    ridge = Ridge(alpha=40.0)
     ridge.fit(X_sc, y)
 
     learned = {}
@@ -82,13 +101,14 @@ def fit_fantasy_model_from_past(past_csv: str) -> tuple[dict[str, float], int]:
     for feat, coef_sc, sc in zip(PAST_FEATURE_COLS, ridge.coef_, scales):
         learned[feat] = float(coef_sc / sc)
 
-    blended = {}
-    for k, base_v in default_weights.items():
-        if k in learned:
-            blended[k] = round(0.60 * learned[k] + 0.40 * base_v, 4)
-        else:
-            blended[k] = base_v
+    blended: dict[str, float] = {}
+    for k in PAST_FEATURE_COLS:
+        base_v = default_weights[k]
+        blended[k] = round(0.60 * learned.get(k, base_v) + 0.40 * base_v, 4)
 
+    mean_ppm = float(np.clip(np.mean(y), -2.0, 6.0))
+    blended["intercept_per_map"] = round(float(ridge.intercept_), 4)
+    blended["mean_actual_per_map"] = round(mean_ppm, 4)
     return blended, len(valid)
 
 
@@ -99,35 +119,40 @@ def score_fantasy_players(
     qual_bonus_weight: float = 0.70,
     team_pull_strength: float = 0.55,
 ) -> pd.DataFrame:
-    """Calculează punctele așteptate în Swiss punând greutate reală pe șansele echipei și volumul de hărți."""
+    """
+    Calculează punctele așteptate calibrate pe scala reală HLTV Fantasy
+    (inclusiv risc de scor negativ pentru echipe cu șanse mici de calificare).
+    """
     w_map = learned_weights or {
         "rating": 14.0,
-        "multikill_pct": 0.65,
-        "entry_pct": 0.35,
-        "support_pct": -0.25,
-        "clutch_pct": 1.20,
-        "awp": 3.50,
-        "dpr": -18.0,
-        "price_k": 0.15,
+        "multikill_pct": 0.45,
+        "entry_pct": 0.25,
+        "support_pct": -0.20,
+        "clutch_pct": 0.90,
+        "awp": 2.50,
+        "dpr": -14.0,
+        "price_k": 0.08,
+        "intercept_per_map": 1.20,
+        "mean_actual_per_map": 2.50,
     }
 
     s_lookup: dict[str, dict[str, float]] = {}
     for _, r in sim_df.iterrows():
         tk = str(r["Team"]).strip().lower()
-        p30 = float(r["3-0 %"]) / 100.0
-        p312 = float(r["3-1/3-2 %"]) / 100.0
-        p03 = float(r["0-3 %"]) / 100.0
-        pqual = float(r["Qual %"]) / 100.0
+        p30 = float(r.get("3-0 %", 10.0)) / 100.0
+        p312 = float(r.get("3-1/3-2 %", 40.0)) / 100.0
+        p03 = float(r.get("0-3 %", 12.0)) / 100.0
+        pqual = float(r.get("Qual %", 50.0)) / 100.0
         prem = max(0.0, 1.0 - p30 - p312 - p03)
 
         exp_maps = 6.2 * p30 + 9.2 * p312 + 5.2 * p03 + 7.4 * prem
         exp_wins = 3.0 * (p30 + p312) + 2.0 * (prem * 0.55) + 1.0 * (prem * 0.45)
 
         s_lookup[tk] = {
-            "p_3_0": float(r["3-0 %"]),
-            "p_3_1_2": float(r["3-1/3-2 %"]),
-            "p_0_3": float(r["0-3 %"]),
-            "p_qual": float(r["Qual %"]),
+            "p_3_0": float(r.get("3-0 %", 10.0)),
+            "p_3_1_2": float(r.get("3-1/3-2 %", 40.0)),
+            "p_0_3": float(r.get("0-3 %", 12.0)),
+            "p_qual": float(r.get("Qual %", 50.0)),
             "team_rating": float(r.get("Rating", 1.0)),
             "exp_maps": exp_maps,
             "exp_wins": exp_wins,
@@ -166,30 +191,35 @@ def score_fantasy_players(
     out["Exp Maps"] = np.round(exp_maps_list, 2)
     out["Exp Wins"] = np.round(exp_wins_list, 2)
 
-    qual_factor = np.clip(out["Team Qual %"] / 65.0, 0.50, 1.15)
-    above_1 = np.maximum(0.0, out["rating"] - 1.00)
-    below_1 = np.minimum(0.0, out["rating"] - 1.00)
+    pool_med_rating = float(out["rating"].median()) if len(out) else 1.06
+    qual_factor = np.clip(out["Team Qual %"] / 60.0, 0.45, 1.15)
+    above_med = np.maximum(0.0, out["rating"] - pool_med_rating)
+    below_med = np.minimum(0.0, out["rating"] - pool_med_rating)
     adj_rating = (
-        1.00
-        + above_1 * (1.0 - team_pull_strength * np.maximum(0.0, 1.0 - qual_factor))
-        + below_1 * (1.0 + 0.30 * team_pull_strength * np.maximum(0.0, 1.0 - qual_factor))
+        pool_med_rating
+        + above_med * (1.0 - team_pull_strength * np.maximum(0.0, 1.0 - qual_factor))
+        + below_med * (1.0 + 0.35 * team_pull_strength * np.maximum(0.0, 1.0 - qual_factor))
     )
     out["Adj Rating"] = np.round(adj_rating, 3)
 
-    rating_pts = out["Exp Maps"] * (out["Adj Rating"] - 1.00) * 45.0
-    win_pts = out["Exp Wins"] * 8.0
-    qual_pts = ((out["Team Qual %"] - 45.0) / 10.0) * (qual_bonus_weight * 7.0) + (out["Team 3-1/3-2 %"] * 0.05 * qual_bonus_weight)
+    # Center rating points around pool median + calibrated baseline per map from past events
+    base_ppm = float(w_map.get("mean_actual_per_map", 2.5))
+    rating_pts = out["Exp Maps"] * (base_ppm + (out["Adj Rating"] - pool_med_rating) * 28.0)
+
+    # Centered win & qual contribution (can be negative for teams likely to go 0-3 / 1-3)
+    win_pts = (out["Exp Wins"] - 1.85) * 6.5
+    qual_pts = ((out["Team Qual %"] - 50.0) / 10.0) * (qual_bonus_weight * 5.0) - (out["Team 0-3 %"] * 0.25)
 
     stat_per_map = (
-        w_map.get("rating", 14.0) * (out["Adj Rating"] - 1.05)
-        + w_map.get("multikill_pct", 0.65) * (out["multikill_pct"] - 16.5)
-        + w_map.get("entry_pct", 0.35) * (out["entry_pct"] - 10.5)
-        + w_map.get("support_pct", -0.25) * (out["support_pct"] - 21.5)
-        + w_map.get("clutch_pct", 1.20) * (out["clutch_pct"] - 1.2)
-        + w_map.get("awp", 3.50) * np.maximum(0.0, out["awp"] - 0.25)
-        + w_map.get("dpr", -18.0) * (out["dpr"] - 0.64)
+        w_map.get("rating", 14.0) * (out["Adj Rating"] - pool_med_rating)
+        + w_map.get("multikill_pct", 0.45) * (out["multikill_pct"] - float(out["multikill_pct"].median()))
+        + w_map.get("entry_pct", 0.25) * (out["entry_pct"] - float(out["entry_pct"].median()))
+        + w_map.get("support_pct", -0.20) * (out["support_pct"] - float(out["support_pct"].median()))
+        + w_map.get("clutch_pct", 0.90) * (out["clutch_pct"] - float(out["clutch_pct"].median()))
+        + w_map.get("awp", 2.50) * np.maximum(0.0, out["awp"] - 0.25)
+        + w_map.get("dpr", -14.0) * (out["dpr"] - float(out["dpr"].median()))
     )
-    stat_pts = np.clip(stat_per_map * 0.35, -3.5, 5.5)
+    stat_pts = np.clip(stat_per_map * (out["Exp Maps"] * 0.14), -12.0, 14.0)
 
     out["Rating Pts"] = np.round(rating_pts, 2)
     out["Win Pts"] = np.round(win_pts, 2)
@@ -252,9 +282,9 @@ def optimize_fantasy_lineups(
         tot_30 = float(p30_pct[idx_l].sum())
         uniq_teams = len({teams[i] for i in idx_l})
 
-        contender_score = tot_exp + 0.45 * tot_qual
-        value_score = tot_exp + 2.2 * float(val_pts[idx_l].sum()) + 0.50 * tot_qual + 0.5 * uniq_teams
-        push_score = tot_exp + 0.30 * tot_30 + 0.30 * tot_qual
+        contender_score = tot_exp + 0.35 * tot_qual
+        value_score = tot_exp + 2.0 * float(val_pts[idx_l].sum()) + 0.40 * tot_qual + 0.5 * uniq_teams
+        push_score = tot_exp + 0.30 * tot_30 + 0.25 * tot_qual
 
         if best_max is None or contender_score > best_max[0]:
             best_max = (contender_score, combo)

@@ -1,11 +1,21 @@
+from __future__ import annotations
+
 import os
+from typing import Iterable
+
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from src.features_v4 import FEATURE_COLS_V4, build_features_v4, swap_features_v4
+from src.features_v4 import (
+    FEATURE_COLS_V4,
+    SPARSE_VRS_FEATURE_COLS,
+    build_features_v4,
+    swap_features_v4,
+)
 
 SINGAPORE_S1_SEEDS = [
     "PARIVISION", "Liquid", "Ninjas in Pyjamas", "FaZe",
@@ -45,6 +55,13 @@ SINGAPORE_S2_R1_PAIRS: list[tuple[str, str]] = [
 
 ACTIVE_MAPS = ["Anubis", "Cache", "Nuke", "Dust2", "Ancient", "Inferno", "Mirage"]
 
+DEFAULT_TIER_WEIGHTS = {
+    "major": 1.25,
+    "s-tier lan": 1.00,
+    "a-tier lan": 0.85,
+    "online": 0.65,
+}
+
 
 def sigmoid(z: np.ndarray | float) -> np.ndarray | float:
     return 1.0 / (1.0 + np.exp(-np.clip(z, -20.0, 20.0)))
@@ -62,7 +79,20 @@ def load_matches_clean(matches_csv: str) -> pd.DataFrame:
     return df
 
 
-def load_map_pool(map_pool_csv: str, teams_df: pd.DataFrame) -> dict[str, dict[str, dict]]:
+def _default_team_map_pool(base_wr: float = 0.50) -> dict[str, dict]:
+    prior_wr = float(np.clip(0.5 * base_wr + 0.5 * 0.50, 0.25, 0.75))
+    return {
+        m: {"maps_played": 0, "raw_wr": np.nan, "eff_wr": prior_wr}
+        for m in ACTIVE_MAPS
+    }
+
+
+def load_map_pool(
+    map_pool_csv: str,
+    teams_df: pd.DataFrame,
+    as_of_date: str | None = None,
+    shrink_k: float = 8.0,
+) -> dict[str, dict[str, dict]]:
     overall_wr_map = {
         str(r["team"]).strip().lower(): float(r["map_winrate"])
         for _, r in teams_df.iterrows()
@@ -70,11 +100,17 @@ def load_map_pool(map_pool_csv: str, teams_df: pd.DataFrame) -> dict[str, dict[s
     raw: dict[str, dict[str, tuple[int, float]]] = {}
     if map_pool_csv and os.path.exists(map_pool_csv):
         mdf = pd.read_csv(map_pool_csv)
+        if "snapshot_date" in mdf.columns and as_of_date:
+            cutoff_ts = pd.to_datetime(as_of_date)
+            mdf["snap_dt"] = pd.to_datetime(mdf["snapshot_date"], errors="coerce")
+            mdf = mdf[mdf["snap_dt"].notna() & (mdf["snap_dt"] < cutoff_ts)].sort_values("snap_dt")
         for _, r in mdf.iterrows():
             tk = str(r["team"]).strip().lower()
             mp = str(r["map"]).strip()
-            cnt = int(pd.to_numeric(r["maps_played"], errors="coerce") or 0)
-            wr = float(pd.to_numeric(r["map_winrate"], errors="coerce") or 0.0)
+            cnt_val = pd.to_numeric(r["maps_played"], errors="coerce")
+            wr_val = pd.to_numeric(r["map_winrate"], errors="coerce")
+            cnt = int(cnt_val) if pd.notna(cnt_val) else 0
+            wr = float(wr_val) if pd.notna(wr_val) else 0.0
             raw.setdefault(tk, {})[mp] = (cnt, wr)
 
     pool: dict[str, dict[str, dict]] = {}
@@ -82,19 +118,31 @@ def load_map_pool(map_pool_csv: str, teams_df: pd.DataFrame) -> dict[str, dict[s
         t_name = str(r["team"])
         tk = t_name.strip().lower()
         base_wr = overall_wr_map.get(tk, 0.50)
+        # Blend team base_wr with 0.50 so regional/small-sample winrates don't over-inflate map priors
+        prior_wr = 0.65 * base_wr + 0.35 * 0.50
         pool[t_name] = {}
         for m in ACTIVE_MAPS:
             cnt, wr = raw.get(tk, {}).get(m, (0, 0.0))
             if cnt > 0:
-                eff_wr = (cnt * wr + 6.0 * base_wr) / (cnt + 6.0)
+                eff_wr = (cnt * wr + shrink_k * prior_wr) / (cnt + shrink_k)
             else:
-                eff_wr = max(0.18, base_wr - 0.14)
+                eff_wr = max(0.20, prior_wr - 0.14)
             pool[t_name][m] = {
                 "maps_played": cnt,
                 "raw_wr": wr if cnt > 0 else np.nan,
                 "eff_wr": float(eff_wr),
             }
     return pool
+
+
+def _get_team_pool(map_pool: dict[str, dict[str, dict]], team: str) -> dict[str, dict]:
+    if team in map_pool:
+        return map_pool[team]
+    tl = team.strip().lower()
+    for k, v in map_pool.items():
+        if k.strip().lower() == tl:
+            return v
+    return _default_team_map_pool(0.50)
 
 
 def simulate_veto(
@@ -105,13 +153,16 @@ def simulate_veto(
 ) -> dict:
     rem = ACTIVE_MAPS.copy()
     steps: list[dict] = []
+    pool_a = _get_team_pool(map_pool, team_a)
+    pool_b = _get_team_pool(map_pool, team_b)
+    pools = {team_a: pool_a, team_b: pool_b}
 
     def best_ban_for(chooser: str, opponent: str, candidates: list[str]) -> str:
         return min(
             candidates,
             key=lambda m: (
-                map_pool[chooser][m]["eff_wr"] - 0.65 * map_pool[opponent][m]["eff_wr"],
-                map_pool[chooser][m]["maps_played"],
+                pools[chooser][m]["eff_wr"] - 0.65 * pools[opponent][m]["eff_wr"],
+                pools[chooser][m]["maps_played"],
             ),
         )
 
@@ -119,8 +170,8 @@ def simulate_veto(
         return max(
             candidates,
             key=lambda m: (
-                map_pool[chooser][m]["eff_wr"] - 0.55 * map_pool[opponent][m]["eff_wr"],
-                map_pool[chooser][m]["maps_played"],
+                pools[chooser][m]["eff_wr"] - 0.55 * pools[opponent][m]["eff_wr"],
+                pools[chooser][m]["maps_played"],
             ),
         )
 
@@ -142,6 +193,18 @@ def simulate_veto(
         steps.append({"Step": "Decider (BO1)", "Map": decider})
         return {"played_maps": [decider], "steps": steps}
 
+    if fmt == "BO5":
+        b1 = best_ban_for(team_a, team_b, rem); rem.remove(b1); steps.append({"Step": f"{team_a} Ban", "Map": b1})
+        b2 = best_ban_for(team_b, team_a, rem); rem.remove(b2); steps.append({"Step": f"{team_b} Ban", "Map": b2})
+        p1 = best_pick_for(team_a, team_b, rem); rem.remove(p1); steps.append({"Step": f"{team_a} Pick (Map 1)", "Map": p1})
+        p2 = best_pick_for(team_b, team_a, rem); rem.remove(p2); steps.append({"Step": f"{team_b} Pick (Map 2)", "Map": p2})
+        p3 = best_pick_for(team_a, team_b, rem); rem.remove(p3); steps.append({"Step": f"{team_a} Pick (Map 3)", "Map": p3})
+        p4 = best_pick_for(team_b, team_a, rem); rem.remove(p4); steps.append({"Step": f"{team_b} Pick (Map 4)", "Map": p4})
+        dec = rem[0]
+        steps.append({"Step": "Decider (Map 5)", "Map": dec})
+        return {"played_maps": [p1, p2, p3, p4, dec], "steps": steps}
+
+    # Default BO3: Ban-Ban-Pick-Pick-Ban-Ban-Decider
     b1 = best_ban_for(team_a, team_b, rem); rem.remove(b1); steps.append({"Step": f"{team_a} Ban", "Map": b1})
     b2 = best_ban_for(team_b, team_a, rem); rem.remove(b2); steps.append({"Step": f"{team_b} Ban", "Map": b2})
     p1 = best_pick_for(team_a, team_b, rem); rem.remove(p1); steps.append({"Step": f"{team_a} Pick (Map 1)", "Map": p1})
@@ -153,11 +216,55 @@ def simulate_veto(
     return {"played_maps": [p1, p2, dec], "steps": steps}
 
 
+def series_win_prob_from_maps(map_probs: list[float]) -> float:
+    """Exact probability of winning a BO1 (1 map), BO3 (3 maps), or BO5 (5 maps) series."""
+    k = len(map_probs)
+    if k == 1:
+        return float(map_probs[0])
+    # Dynamic programming over independent map outcomes
+    dp = [1.0]
+    for p in map_probs:
+        nxt = [0.0] * (len(dp) + 1)
+        for w, prob in enumerate(dp):
+            nxt[w] += prob * (1.0 - p)
+            nxt[w + 1] += prob * p
+        dp = nxt
+    needed = (k // 2) + 1
+    return float(sum(dp[needed:]))
+
+
+class SparseCoverageMasker(BaseEstimator, TransformerMixin):
+    """Zeros out sparse VRS-only feature columns whose training non-zero coverage is below `min_coverage`."""
+
+    def __init__(self, sparse_indices: tuple[int, ...] = (), min_coverage: float = 0.25):
+        self.sparse_indices = sparse_indices
+        self.min_coverage = min_coverage
+
+    def fit(self, X: np.ndarray, y=None):
+        arr = np.asarray(X, dtype=float)
+        self.zero_indices_: list[int] = []
+        for idx in self.sparse_indices:
+            if idx < arr.shape[1]:
+                cov = float(np.mean(np.abs(arr[:, idx]) > 1e-9))
+                if cov < self.min_coverage:
+                    self.zero_indices_.append(idx)
+        return self
+
+    def transform(self, X: np.ndarray) -> np.ndarray:
+        arr = np.array(X, dtype=float, copy=True)
+        for idx in getattr(self, "zero_indices_", []):
+            if idx < arr.shape[1]:
+                arr[:, idx] = 0.0
+        return arr
+
+
 def fit_v4_model(
     train_df: pd.DataFrame,
-    stats_csv: str,
+    stats_csv: str | Iterable[str] | None,
     reg_c: float = 0.35,
     decay: float = 0.003,
+    tier_weights: dict[str, float] | None = None,
+    min_vrs_coverage: float = 0.25,
 ) -> tuple[Pipeline, dict[str, float]]:
     X_tr = build_features_v4(train_df, stats_csv=stats_csv, fixed_as_of=None)
     X_tr_sw = swap_features_v4(X_tr)
@@ -167,9 +274,23 @@ def fit_v4_model(
     X_all = pd.concat([X_tr, X_tr_sw], ignore_index=True)
 
     days_ago = (train_df["date_dt"].max() - train_df["date_dt"]).dt.days.clip(lower=0).values
-    w_all = np.concatenate([np.exp(-decay * days_ago), np.exp(-decay * days_ago)])
+    tw_map = tier_weights or DEFAULT_TIER_WEIGHTS
+    if "event_tier" in train_df.columns:
+        t_mult = np.array([
+            tw_map.get(str(t).strip().lower(), 0.80)
+            for t in train_df["event_tier"]
+        ], dtype=float)
+    else:
+        t_mult = np.ones(len(train_df), dtype=float)
 
+    base_w = np.exp(-decay * days_ago) * t_mult
+    w_all = np.concatenate([base_w, base_w])
+
+    sparse_idx = tuple(
+        FEATURE_COLS_V4.index(c) for c in SPARSE_VRS_FEATURE_COLS if c in FEATURE_COLS_V4
+    )
     pipe = Pipeline([
+        ("masker", SparseCoverageMasker(sparse_indices=sparse_idx, min_coverage=min_vrs_coverage)),
         ("scaler", StandardScaler()),
         ("clf", LogisticRegression(C=reg_c, max_iter=1000)),
     ])
@@ -188,14 +309,16 @@ def predict_base_prob(
     wr3_a: float,
     wr3_b: float,
     match_format: str,
-    stats_csv: str,
+    stats_csv: str | Iterable[str] | None,
     as_of_date: str,
     stage: str = "Stage 1",
+    event_name: str = "PGL Major Singapore 2026",
+    event_tier: str = "Major",
 ) -> float:
     one = pd.DataFrame([{
         "date": as_of_date,
-        "event_name": "PGL Major Singapore 2026",
-        "event_tier": "Major",
+        "event_name": event_name,
+        "event_tier": event_tier,
         "stage": stage,
         "format": match_format,
         "team_a": team_a,
@@ -218,25 +341,32 @@ def predict_match_with_veto(
     wr3_a: float,
     wr3_b: float,
     match_format: str,
-    stats_csv: str,
+    stats_csv: str | Iterable[str] | None,
     as_of_date: str,
     map_pool: dict[str, dict[str, dict]],
     map_weight: float = 0.35,
     stage: str = "Stage 1",
+    p_base_override: float | None = None,
 ) -> dict:
     fmt = match_format.strip().upper()
-    p_base = predict_base_prob(
-        pipe, team_a, team_b, rank_a, rank_b, wr3_a, wr3_b, fmt, stats_csv, as_of_date, stage=stage
+    p_base = (
+        float(p_base_override)
+        if p_base_override is not None
+        else predict_base_prob(
+            pipe, team_a, team_b, rank_a, rank_b, wr3_a, wr3_b, fmt, stats_csv, as_of_date, stage=stage
+        )
     )
     veto = simulate_veto(team_a, team_b, fmt, map_pool)
     played = veto["played_maps"]
+    pool_a = _get_team_pool(map_pool, team_a)
+    pool_b = _get_team_pool(map_pool, team_b)
 
     map_details = []
     map_probs = []
     base_l = logit(p_base)
     for m in played:
-        wa = map_pool[team_a][m]["eff_wr"]
-        wb = map_pool[team_b][m]["eff_wr"]
+        wa = pool_a[m]["eff_wr"]
+        wb = pool_b[m]["eff_wr"]
         adj_l = base_l + map_weight * 4.0 * (wa - wb)
         pm = float(np.clip(sigmoid(adj_l), 0.05, 0.95))
         map_probs.append(pm)
@@ -247,16 +377,7 @@ def predict_match_with_veto(
             f"P({team_a}) %": round(pm * 100.0, 1),
         })
 
-    if fmt == "BO1" or len(map_probs) == 1:
-        p_series = map_probs[0]
-    else:
-        p1, p2, p3 = map_probs[0], map_probs[1], map_probs[2]
-        p_series = (
-            p1 * p2
-            + p1 * (1.0 - p2) * p3
-            + (1.0 - p1) * p2 * p3
-        )
-
+    p_series = series_win_prob_from_maps(map_probs)
     return {
         "p_base": p_base,
         "p_series": float(np.clip(p_series, 0.05, 0.95)),
@@ -270,8 +391,24 @@ def build_singapore_teams_df(
     stats_csv: str,
     matches_df: pd.DataFrame,
     teams_list: list[str] | None = None,
+    as_of_date: str | None = None,
 ) -> pd.DataFrame:
+    """
+    Construiește tabelul cu echipele etapei respectând strict `snapshot_date < as_of_date`
+    (atunci când `as_of_date` este furnizat) pentru a preveni data leakage.
+    """
     stats_df = pd.read_csv(stats_csv) if stats_csv and os.path.exists(stats_csv) else pd.DataFrame()
+    cutoff_ts = pd.to_datetime(as_of_date) if as_of_date else None
+    if not stats_df.empty and "snapshot_date" in stats_df.columns:
+        stats_df["snap_dt"] = pd.to_datetime(stats_df["snapshot_date"], errors="coerce")
+        if cutoff_ts is not None:
+            stats_df = stats_df[stats_df["snap_dt"].notna() & (stats_df["snap_dt"] < cutoff_ts)]
+        stats_df = stats_df.sort_values("snap_dt", ascending=True)
+
+    m_filtered = matches_df
+    if cutoff_ts is not None and "date_dt" in matches_df.columns:
+        m_filtered = matches_df[matches_df["date_dt"] < cutoff_ts]
+
     seeds = teams_list if teams_list else SINGAPORE_S1_SEEDS
     rows = []
     for idx, t in enumerate(seeds, start=1):
@@ -296,9 +433,9 @@ def build_singapore_teams_df(
                 "team_rating": float(r0["team_rating"]),
             })
         else:
-            m_sub = matches_df[
-                (matches_df["team_a"].astype(str).str.strip().str.lower() == t_clean.lower())
-                | (matches_df["team_b"].astype(str).str.strip().str.lower() == t_clean.lower())
+            m_sub = m_filtered[
+                (m_filtered["team_a"].astype(str).str.strip().str.lower() == t_clean.lower())
+                | (m_filtered["team_b"].astype(str).str.strip().str.lower() == t_clean.lower())
             ]
             if not m_sub.empty:
                 last_m = m_sub.iloc[-1]
@@ -347,10 +484,51 @@ def _resolve_r1_index_pairs(
     return pairs
 
 
+def _batch_base_probs(
+    pipe: Pipeline,
+    teams: list[str],
+    ranks: list[int],
+    wrs: list[float],
+    match_format: str,
+    stats_csv: str | Iterable[str] | None,
+    as_of_date: str,
+    stage: str,
+) -> np.ndarray:
+    n = len(teams)
+    pair_rows = []
+    coords = []
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                continue
+            coords.append((i, j))
+            pair_rows.append({
+                "date": as_of_date,
+                "event_name": "PGL Major Singapore 2026",
+                "event_tier": "Major",
+                "stage": stage,
+                "format": match_format,
+                "team_a": teams[i],
+                "team_b": teams[j],
+                "rank_a": ranks[i],
+                "rank_b": ranks[j],
+                "winrate_3m_a": wrs[i],
+                "winrate_3m_b": wrs[j],
+            })
+    mat = np.zeros((n, n), dtype=float)
+    if not pair_rows:
+        return mat
+    X_batch = build_features_v4(pd.DataFrame(pair_rows), stats_csv=stats_csv, fixed_as_of=as_of_date)
+    probs = np.clip(sigmoid(pipe.decision_function(X_batch.values)), 0.05, 0.95)
+    for (i, j), p in zip(coords, probs):
+        mat[i, j] = float(p)
+    return mat
+
+
 def simulate_swiss_16(
     pipe: Pipeline,
     teams_df: pd.DataFrame,
-    stats_csv: str,
+    stats_csv: str | Iterable[str] | None,
     as_of_date: str,
     map_pool: dict[str, dict[str, dict]],
     map_weight: float = 0.35,
@@ -366,20 +544,24 @@ def simulate_swiss_16(
     ranks = teams_df["vrs_rank"].tolist()
     wrs = teams_df["map_winrate"].tolist()
 
+    base_bo1 = _batch_base_probs(pipe, teams, ranks, wrs, "BO1", stats_csv, as_of_date, stage)
+    base_bo3 = _batch_base_probs(pipe, teams, ranks, wrs, "BO3", stats_csv, as_of_date, stage)
+
     p_bo1 = np.zeros((n, n))
     p_bo3 = np.zeros((n, n))
-
     for i in range(n):
         for j in range(n):
             if i == j:
                 continue
             res1 = predict_match_with_veto(
                 pipe, teams[i], teams[j], ranks[i], ranks[j], wrs[i], wrs[j],
-                "BO1", stats_csv, as_of_date, map_pool, map_weight, stage=stage
+                "BO1", stats_csv, as_of_date, map_pool, map_weight, stage=stage,
+                p_base_override=base_bo1[i, j],
             )
             res3 = predict_match_with_veto(
                 pipe, teams[i], teams[j], ranks[i], ranks[j], wrs[i], wrs[j],
-                "BO3", stats_csv, as_of_date, map_pool, map_weight, stage=stage
+                "BO3", stats_csv, as_of_date, map_pool, map_weight, stage=stage,
+                p_base_override=base_bo3[i, j],
             )
             p_bo1[i, j] = res1["p_series"]
             p_bo3[i, j] = res3["p_series"]
@@ -389,13 +571,14 @@ def simulate_swiss_16(
     for t1, t2 in r1_pairs:
         res1_pair = predict_match_with_veto(
             pipe, teams[t1], teams[t2], ranks[t1], ranks[t2], wrs[t1], wrs[t2],
-            "BO1", stats_csv, as_of_date, map_pool, map_weight, stage=stage
+            "BO1", stats_csv, as_of_date, map_pool, map_weight, stage=stage,
+            p_base_override=base_bo1[t1, t2],
         )
         pa = round(res1_pair["p_series"] * 100.0, 1)
         pb_base = round(res1_pair["p_base"] * 100.0, 1)
         dec_map = res1_pair["played_maps"][0]
-        wa_m = round(map_pool[teams[t1]][dec_map]["eff_wr"] * 100.0, 1)
-        wb_m = round(map_pool[teams[t2]][dec_map]["eff_wr"] * 100.0, 1)
+        wa_m = round(_get_team_pool(map_pool, teams[t1])[dec_map]["eff_wr"] * 100.0, 1)
+        wb_m = round(_get_team_pool(map_pool, teams[t2])[dec_map]["eff_wr"] * 100.0, 1)
         r1_rows.append({
             "Match": f"#{t1+1} {teams[t1]} vs #{t2+1} {teams[t2]}",
             "Veto Decider": dec_map,
@@ -490,6 +673,114 @@ def simulate_swiss_16(
         "Qual %": np.round(p_qual, 1),
     })
     return sim_df, pd.DataFrame(r1_rows)
+
+
+def simulate_playoffs_bracket(
+    pipe: Pipeline,
+    teams_df: pd.DataFrame,
+    stats_csv: str | Iterable[str] | None,
+    as_of_date: str,
+    map_pool: dict[str, dict[str, dict]],
+    map_weight: float = 0.35,
+    n_sims: int = 10000,
+    seed: int = 42,
+    qf_pairings: list[tuple[str, str]] | None = None,
+    grand_final_format: str = "BO5",
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Simulează un bracket single-elimination de 8 echipe (QF BO3 -> SF BO3 -> GF BO3/BO5).
+    Returnează (bracket_probs_df, qf_matchups_df).
+    """
+    n = len(teams_df)
+    teams = teams_df["team"].tolist()
+    ranks = teams_df["vrs_rank"].tolist()
+    wrs = teams_df["map_winrate"].tolist()
+
+    gf_fmt = grand_final_format.strip().upper()
+    base_bo3 = _batch_base_probs(pipe, teams, ranks, wrs, "BO3", stats_csv, as_of_date, "Playoffs")
+    base_gf = (
+        _batch_base_probs(pipe, teams, ranks, wrs, gf_fmt, stats_csv, as_of_date, "Playoffs")
+        if gf_fmt != "BO3"
+        else base_bo3
+    )
+
+    p_bo3 = np.zeros((n, n))
+    p_gf = np.zeros((n, n))
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                continue
+            r3 = predict_match_with_veto(
+                pipe, teams[i], teams[j], ranks[i], ranks[j], wrs[i], wrs[j],
+                "BO3", stats_csv, as_of_date, map_pool, map_weight, stage="Playoffs",
+                p_base_override=base_bo3[i, j],
+            )
+            p_bo3[i, j] = r3["p_series"]
+            if gf_fmt == "BO3":
+                p_gf[i, j] = r3["p_series"]
+            else:
+                rgf = predict_match_with_veto(
+                    pipe, teams[i], teams[j], ranks[i], ranks[j], wrs[i], wrs[j],
+                    gf_fmt, stats_csv, as_of_date, map_pool, map_weight, stage="Playoffs",
+                    p_base_override=base_gf[i, j],
+                )
+                p_gf[i, j] = rgf["p_series"]
+
+    qf_pairs = _resolve_r1_index_pairs(teams, r1_pairings=qf_pairings)
+    qf_rows = []
+    for t1, t2 in qf_pairs:
+        res = predict_match_with_veto(
+            pipe, teams[t1], teams[t2], ranks[t1], ranks[t2], wrs[t1], wrs[t2],
+            "BO3", stats_csv, as_of_date, map_pool, map_weight, stage="Playoffs",
+            p_base_override=base_bo3[t1, t2],
+        )
+        pa = round(res["p_series"] * 100.0, 1)
+        qf_rows.append({
+            "Match": f"QF: #{t1+1} {teams[t1]} vs #{t2+1} {teams[t2]}",
+            "Maps (BO3)": ", ".join(res["played_maps"]),
+            "V4 Base %": f"{round(res['p_base'] * 100.0, 1)}%",
+            "Final P(A) %": pa,
+            "Final P(B) %": round(100.0 - pa, 1),
+            "Favorite": teams[t1] if pa >= 50.0 else teams[t2],
+        })
+
+    c_sf = np.zeros(n)
+    c_gf = np.zeros(n)
+    c_win = np.zeros(n)
+    rng = np.random.default_rng(seed)
+
+    for _ in range(n_sims):
+        sf_teams = []
+        for t1, t2 in qf_pairs:
+            w = t1 if rng.random() < p_bo3[t1, t2] else t2
+            sf_teams.append(w)
+            c_sf[w] += 1
+
+        gf_teams = []
+        for idx in range(0, len(sf_teams) - 1, 2):
+            a, b = sf_teams[idx], sf_teams[idx + 1]
+            w = a if rng.random() < p_bo3[a, b] else b
+            gf_teams.append(w)
+            c_gf[w] += 1
+
+        if len(gf_teams) >= 2:
+            a, b = gf_teams[0], gf_teams[1]
+            champ = a if rng.random() < p_gf[a, b] else b
+            c_win[champ] += 1
+        elif len(gf_teams) == 1:
+            c_win[gf_teams[0]] += 1
+
+    probs_df = pd.DataFrame({
+        "Seed": teams_df["seed"].values,
+        "Team": teams,
+        "VRS Rank": ranks,
+        "Rating": teams_df["team_rating"].values,
+        "SF %": np.round((c_sf / n_sims) * 100.0, 1),
+        "Final %": np.round((c_gf / n_sims) * 100.0, 1),
+        "Champion %": np.round((c_win / n_sims) * 100.0, 1),
+    }).sort_values("Champion %", ascending=False).reset_index(drop=True)
+
+    return probs_df, pd.DataFrame(qf_rows)
 
 
 def pick_10_slots(sim_df: pd.DataFrame) -> dict[str, list[str]]:

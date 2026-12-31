@@ -1,0 +1,140 @@
+{
+  "default_event_id": "pgl_major_singapore_2026",
+  "active_maps": [
+    "Anubis",
+    "Cache",
+    "Nuke",
+    "Dust2",
+    "Ancient",
+    "Inferno",
+    "Mirage"
+  ],
+  "events": [
+    {
+      "id": "pgl_major_singapore_2026",
+      "name": "PGL Major Singapore 2026",
+      "event_tier": "Major",
+      "matches_csv": "data/matches.csv",
+      "stats_csv": "data/vrs_team_stats_singapore.csv",
+      "map_pool_csv": "data/map_pool_singapore.csv",
+      "fantasy_players_csv": "data/fantasy_players_singapore.csv",
+      "fantasy_past_csv": "data/fantasy_past_events.csv",
+      "stages": {
+        "Stage 1": {
+          "type": "swiss",
+          "default_as_of_date": "2026-11-23",
+          "default_match_date": "2026-11-24",
+          "seeds": [
+            "PARIVISION", "Liquid", "Ninjas in Pyjamas", "FaZe",
+            "9z", "Eternal Fire", "HEROIC", "M80",
+            "100 Thieves", "DENDELE", "Wildcard", "Lynn Vision",
+            "BC.Game", "Imperial", "FlyQuest", "Chinggis Warriors"
+          ],
+          "r1_pairings": [
+            ["Eternal Fire", "FlyQuest"],
+            ["FaZe", "Wildcard"],
+            ["PARIVISION", "DENDELE"],
+            ["Liquid", "BC.Game"],
+            ["100 Thieves", "Chinggis Warriors"],
+            ["Ninjas in Pyjamas", "M80"],
+            ["9z", "Lynn Vision"],
+            ["HEROIC", "Imperial"]
+          ]
+        },
+        "Stage 2": {
+          "type": "swiss",
+          "default_as_of_date": "2026-11-28",
+          "default_match_date": "2026-11-28",
+          "seeds": [
+            "Natus Vincere", "The MongolZ", "Nemiga", "FUT",
+            "G2", "PARIVISION", "Liquid", "1win",
+            "100 Thieves", "Astralis", "MIBR", "Ninjas in Pyjamas",
+            "Eternal Fire", "Imperial", "FlyQuest", "Lynn Vision"
+          ],
+          "r1_pairings": [
+            ["FUT", "FlyQuest"],
+            ["Nemiga", "Ninjas in Pyjamas"],
+            ["G2", "Liquid"],
+            ["1win", "Eternal Fire"],
+            ["Natus Vincere", "PARIVISION"],
+            ["Astralis", "Imperial"],
+            ["The MongolZ", "Lynn Vision"],
+            ["MIBR", "100 Thieves"]
+          ]
+        },
+        "Stage 3": {
+          "type": "swiss",
+          "default_as_of_date": "2026-12-02",
+          "default_match_date": "2026-12-02",
+          "seeds": [
+            "FURIA", "MOUZ", "Spirit", "Vitality",
+            "Falcons", "Aurora", "BETBOOM", "Legacy",
+            "Natus Vincere", "Nemiga", "FUT", "G2",
+            "1win", "Ninjas in Pyjamas", "Astralis", "100 Thieves"
+          ],
+          "r1_pairings": [
+            ["Nemiga", "BETBOOM"],
+            ["100 Thieves", "Falcons"],
+            ["MOUZ", "FUT"],
+            ["Astralis", "Spirit"],
+            ["Natus Vincere", "Legacy"],
+            ["G2", "Vitality"],
+            ["1win", "Aurora"],
+            ["Ninjas in Pyjamas", "FURIA"]
+          ]
+        },
+        "Playoffs": {
+          "type": "playoffs",
+          "default_as_of_date": "2026-12-10",
+          "default_match_date": "2026-12-10",
+          "grand_final_format": "BO5",
+          "seeds": [
+            "FURIA", "Spirit", "Vitality", "Natus Vincere",
+            "FUT", "G2", "1win", "Ninjas in Pyjamas"
+          ],
+          "qf_pairings": [
+            ["Ninjas in Pyjamas", "G2"],
+            ["Natus Vincere", "FUT"],
+            ["Vitality", "1win"],
+            ["Spirit", "FURIA"]
+          ]
+        }
+      }
+    },
+    {
+      "id": "season_2027_template",
+      "name": "2027 Season Event (Template)",
+      "event_tier": "S-Tier LAN",
+      "matches_csv": "data/matches.csv",
+      "stats_csv": "data/vrs_team_stats_singapore.csv",
+      "map_pool_csv": "data/map_pool_singapore.csv",
+      "fantasy_players_csv": "data/fantasy_players_singapore.csv",
+      "fantasy_past_csv": "data/fantasy_past_events.csv",
+      "stages": {
+        "Groups": {
+          "type": "swiss",
+          "default_as_of_date": "2027-02-01",
+          "default_match_date": "2027-02-01",
+          "seeds": [
+            "Vitality", "Spirit", "MOUZ", "FURIA",
+            "Falcons", "Natus Vincere", "The MongolZ", "G2",
+            "Aurora", "Nemiga", "FUT", "PARIVISION",
+            "Liquid", "1win", "Astralis", "MIBR"
+          ],
+          "r1_pairings": []
+        },
+        "Playoffs": {
+          "type": "playoffs",
+          "default_as_of_date": "2027-02-08",
+          "default_match_date": "2027-02-08",
+          "grand_final_format": "BO5",
+          "seeds": [
+            "Vitality", "Spirit", "MOUZ", "FURIA",
+            "Falcons", "Natus Vincere", "The MongolZ", "G2"
+          ],
+          "qf_pairings": []
+        }
+      }
+    }
+  ]
+}
