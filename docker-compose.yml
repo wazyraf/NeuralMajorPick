@@ -1,0 +1,18 @@
+services:
+  cs2-predictor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cs2-predictor-v4
+    profiles:
+      - on-demand
+    # Intentionally NO `restart: unless-stopped` so the server uses 0 RAM/CPU when stopped.
+    restart: "no"
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    mem_limit: 1536m
+    environment:
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
