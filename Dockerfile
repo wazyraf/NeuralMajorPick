@@ -10,6 +10,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app_v4.py ./
+COPY .streamlit/ ./.streamlit/
 COPY src/ ./src/
 COPY config/ ./config/
 COPY scripts/ ./scripts/

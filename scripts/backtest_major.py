@@ -306,7 +306,7 @@ def eval_fantasy_past_events(past_csv: str) -> pd.DataFrame:
         bias = float((scored["Exp Pts"] - scored["actual_points"]).mean())
 
         lineups = optimize_fantasy_lineups(scored, budget=1000000, team_size=5, max_per_team=2, pool_top_n=24)
-        top_l = lineups["Top Contenders (Qual & Form)"]
+        top_l = next(iter(lineups.values())) if lineups else pd.DataFrame()
         pred_realized = float(
             top_l.merge(grp[["player", "team", "actual_points"]], on=["player", "team"], how="left")[
                 "actual_points"

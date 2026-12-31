@@ -282,22 +282,22 @@ def optimize_fantasy_lineups(
         tot_30 = float(p30_pct[idx_l].sum())
         uniq_teams = len({teams[i] for i in idx_l})
 
-        contender_score = tot_exp + 0.35 * tot_qual
-        value_score = tot_exp + 2.0 * float(val_pts[idx_l].sum()) + 0.40 * tot_qual + 0.5 * uniq_teams
-        push_score = tot_exp + 0.30 * tot_30 + 0.25 * tot_qual
+        safe_score = tot_exp + 0.55 * tot_qual - 0.35 * float(cand["Team 0-3 %"].iloc[idx_l].sum())
+        balanced_score = tot_exp + 1.4 * float(val_pts[idx_l].sum()) + 0.35 * tot_qual + 0.5 * uniq_teams
+        ceiling_score = tot_exp + 0.35 * tot_30 + 0.25 * float(cand["Exp Maps"].iloc[idx_l].sum())
 
-        if best_max is None or contender_score > best_max[0]:
-            best_max = (contender_score, combo)
-        if best_val is None or value_score > best_val[0]:
-            best_val = (value_score, combo)
-        if best_up is None or push_score > best_up[0]:
-            best_up = (push_score, combo)
+        if best_max is None or safe_score > best_max[0]:
+            best_max = (safe_score, combo)
+        if best_val is None or balanced_score > best_val[0]:
+            best_val = (balanced_score, combo)
+        if best_up is None or ceiling_score > best_up[0]:
+            best_up = (ceiling_score, combo)
 
     result: dict[str, pd.DataFrame] = {}
     for label, item in [
-        ("Top Contenders (Qual & Form)", best_max),
-        ("Best Value ($ per Pt)", best_val),
-        ("3-0 & Fast Qual Push", best_up),
+        ("Safe / Floor (Low Risk)", best_max),
+        ("Balanced (Best Value & Pts)", best_val),
+        ("High Ceiling (Upside & Maps)", best_up),
     ]:
         if item is not None:
             sub = cand.iloc[list(item[1])][cols].sort_values("Exp Pts", ascending=False).reset_index(drop=True)
@@ -305,3 +305,27 @@ def optimize_fantasy_lineups(
         else:
             result[label] = pd.DataFrame(columns=cols)
     return result
+
+
+def validate_fantasy_pool(players_df: pd.DataFrame, expected_teams: list[str] | None = None) -> list[str]:
+    """Returns human-readable validation warnings for an active Fantasy CSV."""
+    warnings: list[str] = []
+    if players_df.empty:
+        return ["Fișierul Fantasy nu conține jucători valizi."]
+
+    counts = players_df.groupby("team").size()
+    bad_rosters = {k: int(v) for k, v in counts.items() if int(v) != 5}
+    if bad_rosters:
+        warnings.append(f"Echipe care nu au exact 5 jucători: {bad_rosters}")
+
+    zero_r = players_df[pd.to_numeric(players_df["rating"], errors="coerce").fillna(0) <= 0.1]
+    if not zero_r.empty:
+        warnings.append(f"Jucători cu rating lipsă/zero: {zero_r['player'].tolist()}")
+
+    if expected_teams:
+        present = {str(t).strip().lower() for t in players_df["team"].unique()}
+        missing = [t for t in expected_teams if t.strip().lower() not in present]
+        if missing:
+            warnings.append(f"Echipe din turneu care lipsesc din CSV-ul Fantasy: {missing}")
+
+    return warnings
