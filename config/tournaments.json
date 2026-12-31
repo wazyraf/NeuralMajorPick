@@ -64,15 +64,24 @@
         },
         "Stage 3": {
           "type": "swiss",
-          "default_as_of_date": "2026-12-03",
-          "default_match_date": "2026-12-03",
+          "default_as_of_date": "2026-12-02",
+          "default_match_date": "2026-12-02",
           "seeds": [
-            "Spirit", "Vitality", "MOUZ", "FURIA",
-            "Falcons", "Aurora", "Natus Vincere", "The MongolZ",
-            "Nemiga", "FUT", "G2", "PARIVISION",
-            "Liquid", "1win", "Astralis", "MIBR"
+            "FURIA", "MOUZ", "Spirit", "Vitality",
+            "Falcons", "Aurora", "BETBOOM", "Legacy",
+            "Natus Vincere", "Nemiga", "FUT", "G2",
+            "1win", "Ninjas in Pyjamas", "Astralis", "100 Thieves"
           ],
-          "r1_pairings": []
+          "r1_pairings": [
+            ["Nemiga", "BETBOOM"],
+            ["100 Thieves", "Falcons"],
+            ["MOUZ", "FUT"],
+            ["Astralis", "Spirit"],
+            ["Natus Vincere", "Legacy"],
+            ["G2", "Vitality"],
+            ["1win", "Aurora"],
+            ["Ninjas in Pyjamas", "FURIA"]
+          ]
         },
         "Playoffs": {
           "type": "playoffs",
@@ -80,14 +89,14 @@
           "default_match_date": "2026-12-10",
           "grand_final_format": "BO5",
           "seeds": [
-            "Vitality", "Spirit", "MOUZ", "FURIA",
-            "Falcons", "Natus Vincere", "The MongolZ", "G2"
+            "FURIA", "Spirit", "Vitality", "Natus Vincere",
+            "FUT", "G2", "1win", "Ninjas in Pyjamas"
           ],
           "qf_pairings": [
-            ["Vitality", "G2"],
-            ["FURIA", "Falcons"],
-            ["Spirit", "The MongolZ"],
-            ["MOUZ", "Natus Vincere"]
+            ["Ninjas in Pyjamas", "G2"],
+            ["Natus Vincere", "FUT"],
+            ["Vitality", "1win"],
+            ["Spirit", "FURIA"]
           ]
         }
       }

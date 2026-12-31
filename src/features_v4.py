@@ -9,13 +9,18 @@ import pandas as pd
 
 FEATURE_COLS_V4 = [
     "diff_vrs_points_norm",
-    "diff_wr_3m",
     "diff_shrunk_map_wr",
     "diff_shrunk_top20_wr",
     "diff_round_winrate",
     "diff_team_rating",
     "diff_vrs_x_bo1",
-    "diff_wr3_x_bo1",
+    "diff_shrunk_wr_x_bo1",
+]
+
+SPARSE_VRS_FEATURE_COLS = [
+    "diff_shrunk_top20_wr",
+    "diff_round_winrate",
+    "diff_team_rating",
 ]
 
 
@@ -162,15 +167,15 @@ def build_features_v4(
         fmt = str(r.get("format", "BO3")).strip().upper()
         is_bo1 = 1.0 if fmt == "BO1" else 0.0
 
+        diff_shrunk_wr = float(s_map_a - s_map_b)
         rows.append({
             "diff_vrs_points_norm": diff_vrs_pts,
-            "diff_wr_3m": diff_wr3,
-            "diff_shrunk_map_wr": float(s_map_a - s_map_b),
+            "diff_shrunk_map_wr": diff_shrunk_wr,
             "diff_shrunk_top20_wr": float(s_t20_a - s_t20_b),
             "diff_round_winrate": float(rwr_a - rwr_b),
             "diff_team_rating": float(rat_a - rat_b),
             "diff_vrs_x_bo1": float(diff_vrs_pts * is_bo1),
-            "diff_wr3_x_bo1": float(diff_wr3 * is_bo1),
+            "diff_shrunk_wr_x_bo1": float(diff_shrunk_wr * is_bo1),
         })
 
     return pd.DataFrame(rows, index=df.index)[FEATURE_COLS_V4]

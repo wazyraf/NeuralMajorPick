@@ -116,3 +116,24 @@ Actual outcomes:
 | PGL Bucharest (Swiss) | 38.1 → **32.3** (-15%) | +22.2 → **-8.1** | 0.556 → **0.563** |
 | PGL Masters Bucharest Playoffs | 55.1 → **31.8** (-42%) | +52.3 → **+19.4** | 0.101 → **0.110** |
 
+---
+
+## 7. Complete 107-Match PGL Major Singapore 2026 Backtest (Stage 1 + Stage 2 + Stage 3 + Playoffs)
+
+After ingesting all 75 missing/remaining matches (fixing Stage 1 R1 `HEROIC vs Imperial` → Imperial win, adding Stage 1 R5 `100 Thieves vs M80`, all 33 Stage 2, all 33 Stage 3, and all 8 Playoffs matches — verified with **0 Swiss bracket violations** across all 107 matches):
+
+### Key Diagnostic Discovery: Sparse-Snapshot Overfitting on Mid-Tournament Retrains
+When retraining mid-tournament before Stage 2 (`cutoff = 2026-11-28`), only 33 of 476 training matches (6.9%) had non-zero VRS `team_rating` and `round_winrate` values. `StandardScaler` amplified those 33 rows by ~4×, overfitting to Stage 1's 3-0 OCE run by FlyQuest (`team_rating = 1.21`) and crashing rolling Stage 2 accuracy from **66.7% → 45.5%** (giving #11 FUT only 28.9% vs #61 FlyQuest!). Collinear `diff_wr_3m` + `diff_shrunk_map_wr` also split into opposite signs (`-0.197` / `+0.275`).
+
+### Verified Fix: `SparseCoverageMasker` (`min_coverage = 0.25`) + Deduplicated `diff_shrunk_map_wr`
+| Benchmark | Metric | Before Fix | + Coverage Guard | + Guard & Deduplicated WR (Shipped) |
+|---|---|---:|---:|---:|
+| **Singapore Rolling (`n=107`)** | Accuracy | 52.34% | 57.01% | **58.88% (+6.54%)** |
+| **Singapore Rolling (`n=107`)** | LogLoss / Brier | 0.6913 / 0.2493 | 0.6779 / 0.2427 | **0.6722 / 0.2399** |
+| **Singapore Rolling (`n=107`)** | ROC-AUC | 0.5527 | 0.5725 | **0.5897 (+0.0370)** |
+| **Singapore Pre-Major Blind (`n=107`)** | Accuracy / LogLoss / AUC | 59.81% / 0.6581 / 0.6150 | 59.81% / 0.6581 / 0.6150 | **59.81% / 0.6578 / 0.6198** |
+| **Cologne Pre-Major Blind (`n=106`)** | Accuracy / LogLoss / AUC | 59.43% / 0.6423 / 0.6885 | 59.43% / 0.6423 / 0.6885 | **59.43% / 0.6432 / 0.6853** |
+
+*(Note: Chronological online Elo was also ablated and rejected because sparse inter-event match logs degraded LogLoss on all three benchmarks.)*
+
+

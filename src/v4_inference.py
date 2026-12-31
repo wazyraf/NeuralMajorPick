@@ -5,11 +5,17 @@ from typing import Iterable
 
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from src.features_v4 import FEATURE_COLS_V4, build_features_v4, swap_features_v4
+from src.features_v4 import (
+    FEATURE_COLS_V4,
+    SPARSE_VRS_FEATURE_COLS,
+    build_features_v4,
+    swap_features_v4,
+)
 
 SINGAPORE_S1_SEEDS = [
     "PARIVISION", "Liquid", "Ninjas in Pyjamas", "FaZe",
@@ -227,12 +233,38 @@ def series_win_prob_from_maps(map_probs: list[float]) -> float:
     return float(sum(dp[needed:]))
 
 
+class SparseCoverageMasker(BaseEstimator, TransformerMixin):
+    """Zeros out sparse VRS-only feature columns whose training non-zero coverage is below `min_coverage`."""
+
+    def __init__(self, sparse_indices: tuple[int, ...] = (), min_coverage: float = 0.25):
+        self.sparse_indices = sparse_indices
+        self.min_coverage = min_coverage
+
+    def fit(self, X: np.ndarray, y=None):
+        arr = np.asarray(X, dtype=float)
+        self.zero_indices_: list[int] = []
+        for idx in self.sparse_indices:
+            if idx < arr.shape[1]:
+                cov = float(np.mean(np.abs(arr[:, idx]) > 1e-9))
+                if cov < self.min_coverage:
+                    self.zero_indices_.append(idx)
+        return self
+
+    def transform(self, X: np.ndarray) -> np.ndarray:
+        arr = np.array(X, dtype=float, copy=True)
+        for idx in getattr(self, "zero_indices_", []):
+            if idx < arr.shape[1]:
+                arr[:, idx] = 0.0
+        return arr
+
+
 def fit_v4_model(
     train_df: pd.DataFrame,
     stats_csv: str | Iterable[str] | None,
     reg_c: float = 0.35,
     decay: float = 0.003,
     tier_weights: dict[str, float] | None = None,
+    min_vrs_coverage: float = 0.25,
 ) -> tuple[Pipeline, dict[str, float]]:
     X_tr = build_features_v4(train_df, stats_csv=stats_csv, fixed_as_of=None)
     X_tr_sw = swap_features_v4(X_tr)
@@ -254,7 +286,11 @@ def fit_v4_model(
     base_w = np.exp(-decay * days_ago) * t_mult
     w_all = np.concatenate([base_w, base_w])
 
+    sparse_idx = tuple(
+        FEATURE_COLS_V4.index(c) for c in SPARSE_VRS_FEATURE_COLS if c in FEATURE_COLS_V4
+    )
     pipe = Pipeline([
+        ("masker", SparseCoverageMasker(sparse_indices=sparse_idx, min_coverage=min_vrs_coverage)),
         ("scaler", StandardScaler()),
         ("clf", LogisticRegression(C=reg_c, max_iter=1000)),
     ])
